@@ -18,7 +18,7 @@
 
     <div id="sidebar-top">
       <div id="brand">
-        <div id="brand-title">Global Digital<br>Regulation Dataset</div>
+        <div id="brand-title" role="button" tabindex="0" title="Back to home">Global Digital<br>Regulation Dataset</div>
         <div id="brand-sub">Norman · Flonk · Koliev · Gorni</div>
       </div>
 
@@ -95,6 +95,10 @@
           <button id="btn-back-policy" class="btn-back">← <span id="back-country-name"></span></button>
         </div>
         <h2 id="policy-title"></h2>
+        <div id="policy-actions">
+          <a id="btn-download-pdf" class="btn-action" hidden>↓ Download PDF</a>
+          <a id="btn-download-md"  class="btn-action" hidden>↓ Download text (.md)</a>
+        </div>
         <div id="policy-meta">
           <table id="policy-meta-table">
             <tbody>
@@ -107,6 +111,13 @@
             </tbody>
           </table>
         </div>
+      </div>
+      <div id="pdf-embed-wrap" hidden>
+        <embed id="pdf-embed" type="application/pdf" class="pdf-embed" src="">
+        <p id="pdf-fallback" hidden>
+          Your browser cannot display this PDF inline.
+          <a id="pdf-open-link" target="_blank" rel="noopener">Open in new tab ↗</a>
+        </p>
       </div>
       <div id="policy-text"></div>
     </div>

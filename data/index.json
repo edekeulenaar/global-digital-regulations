@@ -195,7 +195,7 @@
     "name": "Central African Republic",
     "slug": "central-african-republic",
     "count": 7,
-    "regional": false
+    "regional": true
   },
   {
     "name": "Chad",
@@ -915,7 +915,7 @@
     "name": "Sahrawi Arab Democratic Republic",
     "slug": "sahrawi-arab-democratic-republic",
     "count": 7,
-    "regional": false
+    "regional": true
   },
   {
     "name": "Saint Kitts and Nevis",
@@ -951,7 +951,7 @@
     "name": "Saudi Arabia",
     "slug": "saudi-arabia",
     "count": 18,
-    "regional": false
+    "regional": true
   },
   {
     "name": "Senegal",
@@ -1179,7 +1179,7 @@
     "name": "United Arab Emirates",
     "slug": "united-arab-emirates",
     "count": 11,
-    "regional": false
+    "regional": true
   },
   {
     "name": "United Kingdom",
@@ -1254,249 +1254,249 @@
     "regional": false
   },
   {
-    "name": "the African Union",
-    "slug": "the-african-union",
+    "name": "African Union",
+    "slug": "african-union",
     "count": 16,
     "regional": true
   },
   {
-    "name": "the Arab League",
-    "slug": "the-arab-league",
+    "name": "Arab League",
+    "slug": "arab-league",
     "count": 39,
     "regional": true
   },
   {
-    "name": "the Asia Cooperation Dialogue (ACD)",
-    "slug": "the-asia-cooperation-dialogue-acd",
+    "name": "Asia Cooperation Dialogue (ACD)",
+    "slug": "asia-cooperation-dialogue-acd",
     "count": 38,
     "regional": true
   },
   {
-    "name": "the Asia-Pacific Economic Cooperation (APEC)",
-    "slug": "the-asia-pacific-economic-cooperation-apec",
+    "name": "Asia-Pacific Economic Cooperation (APEC)",
+    "slug": "asia-pacific-economic-cooperation-apec",
     "count": 44,
     "regional": true
   },
   {
-    "name": "the Association of Caribbean States (ACS)",
-    "slug": "the-association-of-caribbean-states-acs",
+    "name": "Association of Caribbean States (ACS)",
+    "slug": "association-of-caribbean-states-acs",
     "count": 30,
     "regional": true
   },
   {
-    "name": "the Association of Southeast Asian Nations (ASEAN)",
-    "slug": "the-association-of-southeast-asian-nations-asean",
+    "name": "Association of Southeast Asian Nations (ASEAN)",
+    "slug": "association-of-southeast-asian-nations-asean",
     "count": 33,
     "regional": true
   },
   {
-    "name": "the BRICS",
-    "slug": "the-brics",
+    "name": "BRICS",
+    "slug": "brics",
     "count": 31,
     "regional": true
   },
   {
-    "name": "the Benelux Union",
-    "slug": "the-benelux-union",
+    "name": "Benelux Union",
+    "slug": "benelux-union",
     "count": 25,
     "regional": true
   },
   {
-    "name": "the British-Irish Council (BIC)",
-    "slug": "the-british-irish-council-bic",
+    "name": "British-Irish Council (BIC)",
+    "slug": "british-irish-council-bic",
     "count": 33,
     "regional": true
   },
   {
-    "name": "the Caribbean Community (CARICOM, CC)",
-    "slug": "the-caribbean-community-caricom-cc",
+    "name": "Caribbean Community (CARICOM, CC)",
+    "slug": "caribbean-community-caricom-cc",
     "count": 41,
     "regional": true
   },
   {
-    "name": "the Central American Integration System",
-    "slug": "the-central-american-integration-system",
+    "name": "Central American Integration System",
+    "slug": "central-american-integration-system",
     "count": 26,
-    "regional": false
+    "regional": true
   },
   {
-    "name": "the Central European Free Trade Agreement (CEFTA)",
-    "slug": "the-central-european-free-trade-agreement-cefta",
+    "name": "Central European Free Trade Agreement (CEFTA)",
+    "slug": "central-european-free-trade-agreement-cefta",
     "count": 9,
-    "regional": false
+    "regional": true
   },
   {
-    "name": "the Collective Security Treaty Organisation (CSTO, ODKB)",
-    "slug": "the-collective-security-treaty-organisation-csto-odkb",
+    "name": "Collective Security Treaty Organisation (CSTO, ODKB)",
+    "slug": "collective-security-treaty-organisation-csto-odkb",
     "count": 10,
     "regional": true
   },
   {
-    "name": "the Commonwealth of Independent States (CIS)",
-    "slug": "the-commonwealth-of-independent-states-cis",
+    "name": "Commonwealth of Independent States (CIS)",
+    "slug": "commonwealth-of-independent-states-cis",
     "count": 34,
     "regional": true
   },
   {
-    "name": "the Commonwealth of Nations",
-    "slug": "the-commonwealth-of-nations",
+    "name": "Commonwealth of Nations",
+    "slug": "commonwealth-of-nations",
     "count": 51,
     "regional": true
   },
   {
-    "name": "the Community of Latin American and Caribbean States (CELAC)",
-    "slug": "the-community-of-latin-american-and-caribbean-states-celac",
+    "name": "Community of Latin American and Caribbean States (CELAC)",
+    "slug": "community-of-latin-american-and-caribbean-states-celac",
     "count": 28,
     "regional": true
   },
   {
-    "name": "the Council of Europe",
-    "slug": "the-council-of-europe",
+    "name": "Council of Europe",
+    "slug": "council-of-europe",
     "count": 29,
     "regional": true
   },
   {
-    "name": "the Council of the Baltic Sea States",
-    "slug": "the-council-of-the-baltic-sea-states",
+    "name": "Council of the Baltic Sea States",
+    "slug": "council-of-the-baltic-sea-states",
     "count": 37,
     "regional": true
   },
   {
-    "name": "the Economic Cooperation Organisation (ECO)",
-    "slug": "the-economic-cooperation-organisation-eco",
+    "name": "Economic Cooperation Organisation (ECO)",
+    "slug": "economic-cooperation-organisation-eco",
     "count": 23,
     "regional": true
   },
   {
-    "name": "the Eurasian Economic Union (EAEU, EEU)",
-    "slug": "the-eurasian-economic-union-eaeu-eeu",
+    "name": "Eurasian Economic Union (EAEU, EEU)",
+    "slug": "eurasian-economic-union-eaeu-eeu",
     "count": 28,
     "regional": true
   },
   {
-    "name": "the European Economic Area (EEA)",
-    "slug": "the-european-economic-area-eea",
+    "name": "European Economic Area (EEA)",
+    "slug": "european-economic-area-eea",
     "count": 29,
     "regional": true
   },
   {
-    "name": "the European Free Trade Association (EFTA)",
-    "slug": "the-european-free-trade-association-efta",
+    "name": "European Free Trade Association (EFTA)",
+    "slug": "european-free-trade-association-efta",
     "count": 26,
     "regional": true
   },
   {
-    "name": "the European Union (EU)",
-    "slug": "the-european-union-eu",
+    "name": "European Union (EU)",
+    "slug": "european-union-eu",
     "count": 18,
     "regional": true
   },
   {
-    "name": "the GUAM Organization for Democracy and Economic Development",
-    "slug": "the-guam-organization-for-democracy-and-economic-development",
+    "name": "GUAM Organization for Democracy and Economic Development",
+    "slug": "guam-organization-for-democracy-and-economic-development",
     "count": 22,
     "regional": true
   },
   {
-    "name": "the Inter-American Treaty of Reciprocal Assistance (IATRA)",
-    "slug": "the-inter-american-treaty-of-reciprocal-assistance-iatra",
+    "name": "Inter-American Treaty of Reciprocal Assistance (IATRA)",
+    "slug": "inter-american-treaty-of-reciprocal-assistance-iatra",
     "count": 9,
     "regional": true
   },
   {
-    "name": "the Latin American Integration Association (LAIA, ALADI)",
-    "slug": "the-latin-american-integration-association-laia-aladi",
+    "name": "Latin American Integration Association (LAIA, ALADI)",
+    "slug": "latin-american-integration-association-laia-aladi",
     "count": 9,
     "regional": true
   },
   {
-    "name": "the Nordic Council",
-    "slug": "the-nordic-council",
+    "name": "Nordic Council",
+    "slug": "nordic-council",
     "count": 35,
     "regional": true
   },
   {
-    "name": "the North American Free Trade Agreement (NAFTA)",
-    "slug": "the-north-american-free-trade-agreement-nafta",
+    "name": "North American Free Trade Agreement (NAFTA)",
+    "slug": "north-american-free-trade-agreement-nafta",
     "count": 16,
-    "regional": false
+    "regional": true
   },
   {
-    "name": "the OSCE",
-    "slug": "the-osce",
+    "name": "OSCE",
+    "slug": "osce",
     "count": 28,
     "regional": true
   },
   {
-    "name": "the Organisation of American States (OAS, OEA)",
-    "slug": "the-organisation-of-american-states-oas-oea",
+    "name": "Organisation of American States (OAS, OEA)",
+    "slug": "organisation-of-american-states-oas-oea",
     "count": 23,
     "regional": true
   },
   {
-    "name": "the Organisation of Eastern Caribbean States (OECS, OECO)",
-    "slug": "the-organisation-of-eastern-caribbean-states-oecs-oeco",
+    "name": "Organisation of Eastern Caribbean States (OECS, OECO)",
+    "slug": "organisation-of-eastern-caribbean-states-oecs-oeco",
     "count": 31,
     "regional": true
   },
   {
-    "name": "the Pacific Alliance",
-    "slug": "the-pacific-alliance",
+    "name": "Pacific Alliance",
+    "slug": "pacific-alliance",
     "count": 27,
     "regional": true
   },
   {
-    "name": "the Pacific Islands Forum",
-    "slug": "the-pacific-islands-forum",
+    "name": "Pacific Islands Forum",
+    "slug": "pacific-islands-forum",
     "count": 38,
     "regional": true
   },
   {
-    "name": "the Regional Comprehensive Economic Partnership (RCEP)",
-    "slug": "the-regional-comprehensive-economic-partnership-rcep",
+    "name": "Regional Comprehensive Economic Partnership (RCEP)",
+    "slug": "regional-comprehensive-economic-partnership-rcep",
     "count": 35,
-    "regional": false
+    "regional": true
   },
   {
-    "name": "the Shanghai Cooperation Organisation (SCO)",
-    "slug": "the-shanghai-cooperation-organisation-sco",
+    "name": "Shanghai Cooperation Organisation (SCO)",
+    "slug": "shanghai-cooperation-organisation-sco",
     "count": 38,
     "regional": true
   },
   {
-    "name": "the South Asian Association for Regional Cooperation (SAARC)",
-    "slug": "the-south-asian-association-for-regional-cooperation-saarc",
+    "name": "South Asian Association for Regional Cooperation (SAARC)",
+    "slug": "south-asian-association-for-regional-cooperation-saarc",
     "count": 17,
     "regional": true
   },
   {
-    "name": "the South Atlantic Peace and Cooperation Zone (ZPCAS, ZOPACAS)",
-    "slug": "the-south-atlantic-peace-and-cooperation-zone-zpcas-zopacas",
+    "name": "South Atlantic Peace and Cooperation Zone (ZPCAS, ZOPACAS)",
+    "slug": "south-atlantic-peace-and-cooperation-zone-zpcas-zopacas",
     "count": 33,
     "regional": true
   },
   {
-    "name": "the South-East European Cooperation Process (SEECP)",
-    "slug": "the-south-east-european-cooperation-process-seecp",
+    "name": "South-East European Cooperation Process (SEECP)",
+    "slug": "south-east-european-cooperation-process-seecp",
     "count": 53,
     "regional": true
   },
   {
-    "name": "the Union of South American Nations (USAN)",
-    "slug": "the-union-of-south-american-nations-usan",
+    "name": "Union of South American Nations (USAN)",
+    "slug": "union-of-south-american-nations-usan",
     "count": 20,
     "regional": true
   },
   {
-    "name": "the United Nations",
-    "slug": "the-united-nations",
+    "name": "United Nations",
+    "slug": "united-nations",
     "count": 24,
-    "regional": false
+    "regional": true
   },
   {
-    "name": "the Visagrád Group (Visagrád Four, V4)",
-    "slug": "the-visagrád-group-visagrád-four-v4",
+    "name": "Visagrád Group (Visagrád Four, V4)",
+    "slug": "visagrád-group-visagrád-four-v4",
     "count": 28,
-    "regional": false
+    "regional": true
   }
 ]

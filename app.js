@@ -8,7 +8,7 @@
 const state = {
   index:          [],       // [{name, slug, count, regional}]
   countryCache:   {},       // slug → {country, policies:[…]}
-  searchData:     null,     // [{id, country, slug, policy, translated, snippet}]
+  searchData:     null,     // [{id, country, slug, policy, translated, language, snippet}]
   searchLoaded:   false,
   currentCountry: null,     // slug
   currentPolicy:  null,     // policy object
@@ -29,6 +29,22 @@ const scopeChips    = $('scope-chips');
 function showPane(id) {
   document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
+}
+
+/* ── Brand title → home ─────────────────────────────────────────────────── */
+const brandTitle = $('brand-title');
+brandTitle.addEventListener('click', goHome);
+brandTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') goHome(); });
+
+function goHome() {
+  state.currentCountry = null;
+  state.currentPolicy  = null;
+  searchInput.value    = '';
+  state.searchQuery    = '';
+  scopeWrap.hidden     = true;
+  document.querySelectorAll('#country-list li, #regional-list li')
+    .forEach(li => li.classList.remove('active'));
+  showPane('pane-welcome');
 }
 
 /* ── Fetch helpers ───────────────────────────────────────────────────────── */
@@ -88,13 +104,13 @@ function renderSidebar(filter = '') {
 
 /* ── Welcome stats ───────────────────────────────────────────────────────── */
 function renderWelcome() {
-  const total   = state.index.reduce((n, c) => n + c.count, 0);
+  const total      = state.index.reduce((n, c) => n + c.count, 0);
   const nCountries = state.index.length;
   $('wc-countries').textContent = nCountries;
   $('wc-policies').textContent  = total.toLocaleString();
   $('wm-countries').textContent = nCountries;
   $('wm-policies').textContent  = total.toLocaleString();
-  // Count unique languages from search index (loaded lazily)
+
   if (state.searchLoaded) {
     const langs = new Set(state.searchData.map(r => r.language).filter(Boolean));
     $('wm-languages').textContent = langs.size;
@@ -103,7 +119,6 @@ function renderWelcome() {
 
 /* ── Load & display a country ────────────────────────────────────────────── */
 async function loadCountry(slug) {
-  // Update sidebar active state
   document.querySelectorAll('#country-list li, #regional-list li').forEach(li => {
     li.classList.toggle('active', li.dataset.slug === slug);
   });
@@ -111,7 +126,6 @@ async function loadCountry(slug) {
   state.currentCountry = slug;
   state.currentPolicy  = null;
 
-  // Load from cache or network
   if (!state.countryCache[slug]) {
     try {
       state.countryCache[slug] = await fetchJSON(`data/countries/${slug}.json`);
@@ -123,14 +137,12 @@ async function loadCountry(slug) {
 
   const data = state.countryCache[slug];
 
-  // Header
   $('country-name').textContent = data.country;
   const langSet = new Set(data.policies.map(p => p.language).filter(Boolean));
   $('cm-count').textContent    = `${data.policies.length} ${data.policies.length === 1 ? 'policy' : 'policies'}`;
   $('cm-lang').textContent     = [...langSet].join(', ') || '—';
   $('btn-back-country').onclick = () => { state.currentCountry = null; showPane('pane-welcome'); };
 
-  // Policy list
   const ul = $('policy-list');
   ul.innerHTML = '';
   data.policies.forEach(p => {
@@ -143,6 +155,8 @@ async function loadCountry(slug) {
         <span class="pl-tag">${escHtml(p.language || '—')}</span>
         ${statusTag(p.url_status)}
         ${p.domain ? `<span class="pl-tag">${escHtml(p.domain)}</span>` : ''}
+        ${p.source_type === 'pdf'  ? '<span class="pl-tag tag-pdf">PDF</span>'  : ''}
+        ${p.source_type === 'docx' ? '<span class="pl-tag tag-pdf">DOCX</span>' : ''}
       </div>`;
     li.addEventListener('click', () => showPolicy(data.country, p));
     ul.appendChild(li);
@@ -164,15 +178,64 @@ async function showPolicy(countryName, p) {
   $('pm-status').innerHTML             = statusTag(p.url_status);
 
   const urlEl = $('pm-url');
-  urlEl.href         = p.url || '#';
-  urlEl.textContent  = p.url || '—';
+  urlEl.href        = p.url || '#';
+  urlEl.textContent = p.url || '—';
 
   $('btn-back-policy').onclick = () => showPane('pane-country');
 
+  // ── Download buttons ─────────────────────────────────────────────────────
+  const dlPdf = $('btn-download-pdf');
+  const dlMd  = $('btn-download-md');
+
+  if (p.pdf_url) {
+    dlPdf.href   = p.pdf_url;
+    dlPdf.target = '_blank';
+    dlPdf.rel    = 'noopener';
+    dlPdf.hidden = false;
+  } else {
+    dlPdf.hidden = true;
+    dlPdf.removeAttribute('href');
+  }
+
+  if (p.has_text) {
+    dlMd.href   = `data/policies/${p.id}.md`;
+    dlMd.hidden = false;
+  } else {
+    dlMd.hidden = true;
+    dlMd.removeAttribute('href');
+  }
+
+  // ── PDF embed ────────────────────────────────────────────────────────────
+  // Embed the PDF directly from its original URL (ACTIVE sources only).
+  // Browsers handle PDF MIME type natively; if blocked by the server's
+  // X-Frame-Options we surface a fallback "open in new tab" link.
+  const pdfWrap    = $('pdf-embed-wrap');
+  const pdfEmbed   = $('pdf-embed');
+  const pdfOpenLnk = $('pdf-open-link');
+
+  if (p.pdf_url) {
+    pdfEmbed.src     = p.pdf_url;
+    pdfOpenLnk.href  = p.pdf_url;
+    pdfWrap.hidden   = false;
+  } else {
+    pdfEmbed.src   = '';
+    pdfWrap.hidden = true;
+  }
+
   showPane('pane-policy');
 
-  // Fetch policy text lazily from its own .md file
+  // ── Policy text (markdown) ───────────────────────────────────────────────
   const textEl = $('policy-text');
+
+  // If garbled encoding, show a warning instead of attempting to render
+  if (p.garbled) {
+    const urlNote = p.url
+      ? ` The original document may be readable at <a href="${escHtml(p.url)}" target="_blank" rel="noopener">${escHtml(p.url)}</a>.`
+      : '';
+    textEl.innerHTML = `<p class="garbled-notice">⚠ This text appears to contain garbled characters, likely due to a legacy font encoding (e.g. Bijoy for Bengali). The extracted text is not readable as plain text.${urlNote}</p>`;
+    return;
+  }
+
   if (p.has_text && p.id) {
     textEl.innerHTML = '<p style="color:var(--text-3);font-style:italic">Loading…</p>';
     try {
@@ -213,7 +276,6 @@ async function ensureSearchLoaded() {
 async function runSearch(query) {
   state.searchQuery = query;
   if (!query.trim()) {
-    // If a country is active, return to it; otherwise show welcome
     if (state.currentCountry) showPane('pane-country');
     else showPane('pane-welcome');
     scopeWrap.hidden = true;
@@ -274,7 +336,6 @@ async function runSearch(query) {
           ${r.snippet ? `<div class="sr-snippet">${highlight(escHtml(r.snippet.replace(/\s+/g,' ')), query)}</div>` : ''}`;
 
         div.addEventListener('click', async () => {
-          // Load the country data and open the policy
           const slug = r.slug;
           if (!state.countryCache[slug]) {
             try {
@@ -285,11 +346,9 @@ async function runSearch(query) {
           const policy = countryData.policies.find(p => p.id === r.id);
           if (policy) {
             state.currentCountry = slug;
-            // Highlight active country in sidebar
             document.querySelectorAll('#country-list li, #regional-list li').forEach(li => {
               li.classList.toggle('active', li.dataset.slug === slug);
             });
-            // Re-render country pane silently, then show policy
             $('country-name').textContent = countryData.country;
             showPolicy(countryData.country, policy);
           }
@@ -306,7 +365,6 @@ async function runSearch(query) {
 
 /* ── Search scope chips ──────────────────────────────────────────────────── */
 function updateScopeChips() {
-  // Remove all chips except "All countries"
   [...scopeChips.querySelectorAll('.chip:not([data-scope="all"])')].forEach(c => c.remove());
   const allChip = scopeChips.querySelector('[data-scope="all"]');
 
@@ -374,7 +432,7 @@ async function boot() {
   renderWelcome();
   showPane('pane-welcome');
 
-  // Pre-load search index in background
+  // Pre-load search index in background for language count
   ensureSearchLoaded();
 }
 
