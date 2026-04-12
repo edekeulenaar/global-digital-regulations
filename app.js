@@ -187,24 +187,39 @@ async function showPolicy(countryName, p) {
   const dlPdf = $('btn-download-pdf');
   const dlMd  = $('btn-download-md');
 
+  // PDF button — always visible; greyed out when no embeddable PDF
   if (p.pdf_url) {
     dlPdf.href   = p.pdf_url;
     dlPdf.target = '_blank';
     dlPdf.rel    = 'noopener';
-    dlPdf.hidden = false;
+    dlPdf.removeAttribute('aria-disabled');
   } else {
-    dlPdf.hidden = true;
     dlPdf.removeAttribute('href');
+    dlPdf.setAttribute('aria-disabled', 'true');
   }
 
+  // MD download — fetch as Blob so browser saves it immediately, never navigates
   if (p.has_text) {
-    dlMd.href   = `data/policies/${p.id}.md`;
-    dlMd.setAttribute('download', slugify(p.policy) + '.md');
-    dlMd.hidden = false;
+    dlMd.hidden  = false;
+    const mdPath = `data/policies/${p.id}.md`;
+    const mdName = slugify(p.policy) + '.md';
+    dlMd.onclick = async e => {
+      e.preventDefault();
+      try {
+        const res  = await fetch(mdPath);
+        const text = await res.text();
+        const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+        const url  = URL.createObjectURL(blob);
+        const a    = Object.assign(document.createElement('a'), { href: url, download: mdName });
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      } catch (err) { console.error('MD download failed', err); }
+    };
   } else {
-    dlMd.hidden = true;
-    dlMd.removeAttribute('href');
-    dlMd.removeAttribute('download');
+    dlMd.hidden  = true;
+    dlMd.onclick = null;
   }
 
   // ── PDF embed ────────────────────────────────────────────────────────────

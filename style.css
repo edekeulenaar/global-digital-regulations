@@ -208,7 +208,10 @@ ul { list-style: none; }
 }
 #welcome-inner {
   max-width: 560px;
+  text-align: center;
 }
+#welcome-meta { justify-content: center; }
+.welcome-cite { text-align: center; }
 #welcome-inner h1 {
   font-size: 2rem;
   font-weight: 500;
@@ -374,6 +377,11 @@ ul { list-style: none; }
   border-color: var(--text-3);
   color: var(--text);
   background: var(--bg);
+}
+.btn-action[aria-disabled="true"] {
+  opacity: .35;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 /* PDF embed */
