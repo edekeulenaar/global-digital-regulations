@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Digital Regulation Dataset</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="layout">
+
+  <!-- ── SIDEBAR ─────────────────────────────────────────────────── -->
+  <aside id="sidebar">
+
+    <div id="sidebar-top">
+      <div id="brand">
+        <div id="brand-title">Global Digital<br>Regulation Dataset</div>
+        <div id="brand-sub">Norman · Flonk · Koliev · De Keulenaar · Gorni</div>
+      </div>
+
+      <div id="search-wrap">
+        <input id="search-input" type="search" placeholder="Search policies…" autocomplete="off" spellcheck="false">
+        <span id="search-icon">⌕</span>
+      </div>
+
+      <div id="scope-wrap" hidden>
+        <label class="scope-lbl">Searching in</label>
+        <div id="scope-chips">
+          <button class="chip active" data-scope="all">All countries</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="country-list-wrap">
+      <div class="list-section-label">Countries</div>
+      <ul id="country-list"></ul>
+      <div class="list-section-label" id="regional-label" hidden>Regional organisations</div>
+      <ul id="regional-list"></ul>
+    </div>
+
+  </aside>
+
+  <!-- ── MAIN ────────────────────────────────────────────────────── -->
+  <main id="main">
+
+    <!-- Welcome -->
+    <div id="pane-welcome" class="pane active">
+      <div id="welcome-inner">
+        <h1>Global Digital Regulation Dataset</h1>
+        <p class="welcome-desc">
+          A comprehensive collection of online content policies, laws, and
+          regulations from <strong id="wc-countries">…</strong> countries and
+          regional organisations, covering <strong id="wc-policies">…</strong>
+          distinct policies from the early 1990s to 2025.
+        </p>
+        <p class="welcome-desc">
+          Select a country from the sidebar, or use the search bar to find
+          a specific policy.
+        </p>
+        <div id="welcome-meta">
+          <div class="wm-item"><span class="wm-n" id="wm-countries">—</span><span class="wm-l">countries &amp; orgs</span></div>
+          <div class="wm-item"><span class="wm-n" id="wm-policies">—</span><span class="wm-l">policies collected</span></div>
+          <div class="wm-item"><span class="wm-n" id="wm-languages">—</span><span class="wm-l">languages</span></div>
+        </div>
+        <p class="welcome-cite">
+          Norman, M., Flonk, D., Koliev, F., De Keulenaar, E. &amp; Gorni, G. (2025).
+          <em>Global Digital Regulation Dataset.</em>
+        </p>
+      </div>
+    </div>
+
+    <!-- Country / Policy list -->
+    <div id="pane-country" class="pane">
+      <div id="country-header">
+        <div id="country-nav">
+          <button id="btn-back-country" class="btn-back">← All countries</button>
+        </div>
+        <h2 id="country-name"></h2>
+        <div id="country-meta-row">
+          <span class="meta-pill" id="cm-count"></span>
+          <span class="meta-pill" id="cm-lang"></span>
+        </div>
+      </div>
+      <ul id="policy-list"></ul>
+    </div>
+
+    <!-- Policy text -->
+    <div id="pane-policy" class="pane">
+      <div id="policy-header">
+        <div id="policy-nav">
+          <button id="btn-back-policy" class="btn-back">← <span id="back-country-name"></span></button>
+        </div>
+        <h2 id="policy-title"></h2>
+        <div id="policy-meta">
+          <table id="policy-meta-table">
+            <tbody>
+              <tr><td class="mt-key">Country</td><td id="pm-country"></td></tr>
+              <tr><td class="mt-key">Language</td><td id="pm-language"></td></tr>
+              <tr><td class="mt-key">Translation</td><td id="pm-translated"></td></tr>
+              <tr><td class="mt-key">URL</td><td><a id="pm-url" href="#" target="_blank" rel="noopener"></a></td></tr>
+              <tr><td class="mt-key">Domain</td><td id="pm-domain"></td></tr>
+              <tr><td class="mt-key">Status</td><td id="pm-status"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div id="policy-text"></div>
+    </div>
+
+    <!-- Search results -->
+    <div id="pane-search" class="pane">
+      <div id="search-header">
+        <h2>Search results for <em id="search-query-display"></em></h2>
+        <div id="search-result-count"></div>
+      </div>
+      <div id="search-results"></div>
+    </div>
+
+  </main>
+
+</div><!-- #layout -->
+
+<script src="https://cdn.jsdelivr.net/npm/marked@9/marked.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

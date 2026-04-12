@@ -1,0 +1,381 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Global Digital Regulation Dataset — app.js
+   ───────────────────────────────────────────────────────────────────────── */
+
+'use strict';
+
+/* ── State ──────────────────────────────────────────────────────────────── */
+const state = {
+  index:          [],       // [{name, slug, count, regional}]
+  countryCache:   {},       // slug → {country, policies:[…]}
+  searchData:     null,     // [{id, country, slug, policy, translated, snippet}]
+  searchLoaded:   false,
+  currentCountry: null,     // slug
+  currentPolicy:  null,     // policy object
+  searchQuery:    '',
+  scopeSlugs:     new Set(), // empty = all countries
+};
+
+/* ── DOM refs ────────────────────────────────────────────────────────────── */
+const $ = id => document.getElementById(id);
+const countryList   = $('country-list');
+const regionalList  = $('regional-list');
+const regionalLabel = $('regional-label');
+const searchInput   = $('search-input');
+const scopeWrap     = $('scope-wrap');
+const scopeChips    = $('scope-chips');
+
+/* ── Pane manager ────────────────────────────────────────────────────────── */
+function showPane(id) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* ── Fetch helpers ───────────────────────────────────────────────────────── */
+async function fetchJSON(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`Failed to fetch ${url}: ${r.status}`);
+  return r.json();
+}
+
+/* ── Slugify (matches build_site.py) ────────────────────────────────────── */
+function slugify(s) {
+  return s.toLowerCase()
+    .replace(/[^\w\s-]/g, '')
+    .replace(/[\s_-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+/* ── Highlight search term in text ──────────────────────────────────────── */
+function highlight(text, query) {
+  if (!query || !text) return text || '';
+  const esc = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return text.replace(new RegExp(`(${esc})`, 'gi'), '<mark>$1</mark>');
+}
+
+/* ── Status tag HTML ─────────────────────────────────────────────────────── */
+function statusTag(status) {
+  const cls = {
+    ACTIVE:     'status-active',
+    INACTIVE:   'status-inactive',
+    INACCURATE: 'status-inaccurate',
+  }[status] || '';
+  return `<span class="pl-tag ${cls}">${status || '–'}</span>`;
+}
+
+/* ── Build sidebar country list ──────────────────────────────────────────── */
+function renderSidebar(filter = '') {
+  const q = filter.toLowerCase();
+  const countries  = state.index.filter(c => !c.regional && (!q || c.name.toLowerCase().includes(q)));
+  const regionals  = state.index.filter(c =>  c.regional && (!q || c.name.toLowerCase().includes(q)));
+
+  function makeItem(c) {
+    const li = document.createElement('li');
+    li.dataset.slug = c.slug;
+    li.innerHTML = `<span>${c.name}</span><span class="country-count">${c.count}</span>`;
+    if (c.slug === state.currentCountry) li.classList.add('active');
+    li.addEventListener('click', () => loadCountry(c.slug));
+    return li;
+  }
+
+  countryList.innerHTML = '';
+  countries.forEach(c => countryList.appendChild(makeItem(c)));
+
+  regionalList.innerHTML = '';
+  regionals.forEach(c => regionalList.appendChild(makeItem(c)));
+  regionalLabel.hidden = regionals.length === 0;
+}
+
+/* ── Welcome stats ───────────────────────────────────────────────────────── */
+function renderWelcome() {
+  const total   = state.index.reduce((n, c) => n + c.count, 0);
+  const nCountries = state.index.length;
+  $('wc-countries').textContent = nCountries;
+  $('wc-policies').textContent  = total.toLocaleString();
+  $('wm-countries').textContent = nCountries;
+  $('wm-policies').textContent  = total.toLocaleString();
+  // Count unique languages from search index (loaded lazily)
+  if (state.searchLoaded) {
+    const langs = new Set(state.searchData.map(r => r.language).filter(Boolean));
+    $('wm-languages').textContent = langs.size;
+  }
+}
+
+/* ── Load & display a country ────────────────────────────────────────────── */
+async function loadCountry(slug) {
+  // Update sidebar active state
+  document.querySelectorAll('#country-list li, #regional-list li').forEach(li => {
+    li.classList.toggle('active', li.dataset.slug === slug);
+  });
+
+  state.currentCountry = slug;
+  state.currentPolicy  = null;
+
+  // Load from cache or network
+  if (!state.countryCache[slug]) {
+    try {
+      state.countryCache[slug] = await fetchJSON(`data/countries/${slug}.json`);
+    } catch (e) {
+      console.error(e);
+      return;
+    }
+  }
+
+  const data = state.countryCache[slug];
+
+  // Header
+  $('country-name').textContent = data.country;
+  const langSet = new Set(data.policies.map(p => p.language).filter(Boolean));
+  $('cm-count').textContent    = `${data.policies.length} ${data.policies.length === 1 ? 'policy' : 'policies'}`;
+  $('cm-lang').textContent     = [...langSet].join(', ') || '—';
+  $('btn-back-country').onclick = () => { state.currentCountry = null; showPane('pane-welcome'); };
+
+  // Policy list
+  const ul = $('policy-list');
+  ul.innerHTML = '';
+  data.policies.forEach(p => {
+    const li = document.createElement('li');
+    const translated = (p.translated && p.translated !== p.policy) ? p.translated : '';
+    li.innerHTML = `
+      <div class="pl-name">${escHtml(p.policy)}</div>
+      ${translated ? `<div class="pl-translated">${escHtml(translated)}</div>` : ''}
+      <div class="pl-meta">
+        <span class="pl-tag">${escHtml(p.language || '—')}</span>
+        ${statusTag(p.url_status)}
+        ${p.domain ? `<span class="pl-tag">${escHtml(p.domain)}</span>` : ''}
+      </div>`;
+    li.addEventListener('click', () => showPolicy(data.country, p));
+    ul.appendChild(li);
+  });
+
+  showPane('pane-country');
+}
+
+/* ── Display a single policy ─────────────────────────────────────────────── */
+async function showPolicy(countryName, p) {
+  state.currentPolicy = p;
+
+  $('policy-title').textContent        = p.policy;
+  $('back-country-name').textContent   = countryName;
+  $('pm-country').textContent          = countryName;
+  $('pm-language').textContent         = p.language  || '—';
+  $('pm-translated').textContent       = (p.translated && p.translated !== p.policy) ? p.translated : '—';
+  $('pm-domain').textContent           = p.domain    || '—';
+  $('pm-status').innerHTML             = statusTag(p.url_status);
+
+  const urlEl = $('pm-url');
+  urlEl.href         = p.url || '#';
+  urlEl.textContent  = p.url || '—';
+
+  $('btn-back-policy').onclick = () => showPane('pane-country');
+
+  showPane('pane-policy');
+
+  // Fetch policy text lazily from its own .md file
+  const textEl = $('policy-text');
+  if (p.has_text && p.id) {
+    textEl.innerHTML = '<p style="color:var(--text-3);font-style:italic">Loading…</p>';
+    try {
+      const r = await fetch(`data/policies/${p.id}.md`);
+      if (r.ok) {
+        const md = await r.text();
+        textEl.innerHTML = marked.parse(md);
+      } else {
+        throw new Error('not found');
+      }
+    } catch {
+      textEl.innerHTML = noTextNotice(p.url);
+    }
+  } else {
+    textEl.innerHTML = noTextNotice(p.url);
+  }
+}
+
+function noTextNotice(url) {
+  const urlNote = url
+    ? ` View it at <a href="${escHtml(url)}" target="_blank" rel="noopener">${escHtml(url)}</a>.`
+    : '';
+  return `<p class="no-text-notice">Full text not available for this policy.${urlNote}</p>`;
+}
+
+/* ── Search ──────────────────────────────────────────────────────────────── */
+async function ensureSearchLoaded() {
+  if (state.searchLoaded) return;
+  try {
+    state.searchData = await fetchJSON('data/search.json');
+    state.searchLoaded = true;
+    renderWelcome(); // update language count now that we have data
+  } catch (e) {
+    console.error('Could not load search index', e);
+  }
+}
+
+async function runSearch(query) {
+  state.searchQuery = query;
+  if (!query.trim()) {
+    // If a country is active, return to it; otherwise show welcome
+    if (state.currentCountry) showPane('pane-country');
+    else showPane('pane-welcome');
+    scopeWrap.hidden = true;
+    return;
+  }
+
+  scopeWrap.hidden = false;
+  await ensureSearchLoaded();
+  if (!state.searchLoaded) return;
+
+  const q   = query.toLowerCase().trim();
+  const all = state.scopeSlugs.size === 0;
+
+  const matches = state.searchData.filter(r => {
+    if (!all && !state.scopeSlugs.has(r.slug)) return false;
+    return (
+      r.policy.toLowerCase().includes(q)    ||
+      (r.translated || '').toLowerCase().includes(q) ||
+      (r.country  || '').toLowerCase().includes(q)   ||
+      (r.snippet  || '').toLowerCase().includes(q)
+    );
+  });
+
+  // Group by country
+  const byCountry = {};
+  matches.forEach(r => {
+    if (!byCountry[r.country]) byCountry[r.country] = [];
+    byCountry[r.country].push(r);
+  });
+
+  $('search-query-display').textContent = `"${query}"`;
+  $('search-result-count').textContent  =
+    `${matches.length} result${matches.length !== 1 ? 's' : ''} in ${Object.keys(byCountry).length} ${Object.keys(byCountry).length !== 1 ? 'countries' : 'country'}`;
+
+  const container = $('search-results');
+  container.innerHTML = '';
+
+  if (matches.length === 0) {
+    container.innerHTML = '<p class="no-results">No policies found matching your query.</p>';
+    showPane('pane-search');
+    return;
+  }
+
+  Object.entries(byCountry)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .forEach(([country, items]) => {
+      const group = document.createElement('div');
+      group.className = 'sr-group';
+      group.innerHTML = `<div class="sr-group-name">${escHtml(country)} (${items.length})</div>`;
+
+      items.forEach(r => {
+        const translated = (r.translated && r.translated !== r.policy) ? r.translated : '';
+        const div = document.createElement('div');
+        div.className = 'sr-item';
+        div.innerHTML = `
+          <div class="sr-name">${highlight(escHtml(r.policy), query)}</div>
+          ${translated ? `<div class="sr-translated">${highlight(escHtml(translated), query)}</div>` : ''}
+          ${r.snippet ? `<div class="sr-snippet">${highlight(escHtml(r.snippet.replace(/\s+/g,' ')), query)}</div>` : ''}`;
+
+        div.addEventListener('click', async () => {
+          // Load the country data and open the policy
+          const slug = r.slug;
+          if (!state.countryCache[slug]) {
+            try {
+              state.countryCache[slug] = await fetchJSON(`data/countries/${slug}.json`);
+            } catch (e) { return; }
+          }
+          const countryData = state.countryCache[slug];
+          const policy = countryData.policies.find(p => p.id === r.id);
+          if (policy) {
+            state.currentCountry = slug;
+            // Highlight active country in sidebar
+            document.querySelectorAll('#country-list li, #regional-list li').forEach(li => {
+              li.classList.toggle('active', li.dataset.slug === slug);
+            });
+            // Re-render country pane silently, then show policy
+            $('country-name').textContent = countryData.country;
+            showPolicy(countryData.country, policy);
+          }
+        });
+
+        group.appendChild(div);
+      });
+
+      container.appendChild(group);
+    });
+
+  showPane('pane-search');
+}
+
+/* ── Search scope chips ──────────────────────────────────────────────────── */
+function updateScopeChips() {
+  // Remove all chips except "All countries"
+  [...scopeChips.querySelectorAll('.chip:not([data-scope="all"])')].forEach(c => c.remove());
+  const allChip = scopeChips.querySelector('[data-scope="all"]');
+
+  if (state.scopeSlugs.size === 0) {
+    allChip.classList.add('active');
+  } else {
+    allChip.classList.remove('active');
+    state.scopeSlugs.forEach(slug => {
+      const name = state.index.find(c => c.slug === slug)?.name || slug;
+      const chip = document.createElement('button');
+      chip.className = 'chip active';
+      chip.dataset.scope = slug;
+      chip.innerHTML = `${escHtml(name)} <span class="chip-remove">×</span>`;
+      chip.addEventListener('click', () => {
+        state.scopeSlugs.delete(slug);
+        updateScopeChips();
+        runSearch(state.searchQuery);
+      });
+      scopeChips.appendChild(chip);
+    });
+  }
+}
+
+scopeChips.querySelector('[data-scope="all"]').addEventListener('click', () => {
+  state.scopeSlugs.clear();
+  updateScopeChips();
+  if (state.searchQuery) runSearch(state.searchQuery);
+});
+
+/* ── HTML escape ─────────────────────────────────────────────────────────── */
+function escHtml(s) {
+  if (!s) return '';
+  return String(s)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+
+/* ── Search input handler ────────────────────────────────────────────────── */
+let searchTimer;
+searchInput.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => runSearch(searchInput.value), 220);
+});
+
+/* ── Keyboard: Escape to clear search ───────────────────────────────────── */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && state.searchQuery) {
+    searchInput.value = '';
+    runSearch('');
+  }
+});
+
+/* ── Boot ────────────────────────────────────────────────────────────────── */
+async function boot() {
+  try {
+    state.index = await fetchJSON('data/index.json');
+  } catch (e) {
+    console.error('Failed to load index.json', e);
+    return;
+  }
+
+  renderSidebar();
+  renderWelcome();
+  showPane('pane-welcome');
+
+  // Pre-load search index in background
+  ensureSearchLoaded();
+}
+
+boot();
