@@ -199,10 +199,12 @@ async function showPolicy(countryName, p) {
 
   if (p.has_text) {
     dlMd.href   = `data/policies/${p.id}.md`;
+    dlMd.setAttribute('download', slugify(p.policy) + '.md');
     dlMd.hidden = false;
   } else {
     dlMd.hidden = true;
     dlMd.removeAttribute('href');
+    dlMd.removeAttribute('download');
   }
 
   // ── PDF embed ────────────────────────────────────────────────────────────
@@ -243,6 +245,8 @@ async function showPolicy(countryName, p) {
       if (r.ok) {
         const md = await r.text();
         textEl.innerHTML = marked.parse(md);
+        textEl.insertAdjacentHTML('beforeend',
+          '<p class="md-note">Note: special characters (é, è, í, etc.) may not display correctly in all Markdown readers.</p>');
       } else {
         throw new Error('not found');
       }
