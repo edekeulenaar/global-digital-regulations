@@ -243,10 +243,8 @@ async function showPolicy(countryName, p) {
     try {
       const r = await fetch(`data/policies/${p.id}.md`);
       if (r.ok) {
-        const md = await r.text();
+        const md = (await r.text()).replace(/^\uFEFF/, ''); // strip UTF-8 BOM if present
         textEl.innerHTML = marked.parse(md);
-        textEl.insertAdjacentHTML('beforeend',
-          '<p class="md-note">Note: special characters (é, è, í, etc.) may not display correctly in all Markdown readers.</p>');
       } else {
         throw new Error('not found');
       }

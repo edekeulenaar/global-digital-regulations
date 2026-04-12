@@ -476,14 +476,6 @@ ul { list-style: none; }
 }
 #policy-text a:hover { text-decoration-color: var(--text); }
 
-.md-note {
-  margin-top: 2em;
-  padding-top: 14px;
-  border-top: 1px solid var(--border-soft);
-  font-size: .72rem;
-  color: var(--text-3);
-  font-style: italic;
-}
 
 .no-text-notice {
   font-style: italic;
