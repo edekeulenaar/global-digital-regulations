@@ -315,6 +315,9 @@ ul { list-style: none; }
 .pl-tag.status-active   { border-color: #B8D8B0; color: #3A7A33; background: #F0F8EE; }
 .pl-tag.status-inactive { border-color: #E5C8C8; color: #8B3A3A; background: #FBF0F0; }
 .pl-tag.status-inaccurate { border-color: #E5DCC8; color: #7A6033; background: #FBF7EE; }
+.pl-tag.tag-flag { border-color: #E8D9A8; color: #7A5A00; background: #FFF9E6; }
+#cm-hide-flagged-wrap { cursor: pointer; user-select: none; }
+#cm-hide-flagged-wrap input { vertical-align: -1px; margin: 0 4px 0 0; }
 
 /* ── POLICY TEXT PANE ───────────────────────────────────────────────────── */
 #policy-header { margin-bottom: 28px; }

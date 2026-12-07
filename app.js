@@ -7,6 +7,7 @@
 /* ── State ──────────────────────────────────────────────────────────────── */
 const state = {
   index:          [],       // [{name, slug, count, regional}]
+  hideFlagged:    false,
   countryCache:   {},       // slug → {country, policies:[…]}
   searchData:     null,     // [{id, country, slug, policy, translated, language, snippet}]
   searchLoaded:   false,
@@ -145,7 +146,14 @@ async function loadCountry(slug) {
 
   const ul = $('policy-list');
   ul.innerHTML = '';
+  const hideBox = $('cm-hide-flagged');
+  hideBox.checked = state.hideFlagged;
+  hideBox.onchange = () => { state.hideFlagged = hideBox.checked; loadCountry(slug); };
+  const nFlagged = data.policies.filter(p => (p.review_flags || []).length).length;
+  if (nFlagged) $('cm-count').textContent += ` · ${nFlagged} flagged`;
   data.policies.forEach(p => {
+    const flags = p.review_flags || [];
+    if (state.hideFlagged && flags.length) return;
     const li = document.createElement('li');
     const translated = (p.translated && p.translated !== p.policy) ? p.translated : '';
     li.innerHTML = `
@@ -157,6 +165,8 @@ async function loadCountry(slug) {
         ${p.domain ? `<span class="pl-tag">${escHtml(p.domain)}</span>` : ''}
         ${p.source_type === 'pdf'  ? '<span class="pl-tag tag-pdf">PDF</span>'  : ''}
         ${p.source_type === 'docx' ? '<span class="pl-tag tag-pdf">DOCX</span>' : ''}
+        ${p.year ? `<span class="pl-tag">${p.year}</span>` : ''}
+        ${flags.map(f => `<span class="pl-tag tag-flag">⚑ ${escHtml(f.replace(/_/g, ' '))}</span>`).join('')}
       </div>`;
     li.addEventListener('click', () => showPolicy(data.country, p));
     ul.appendChild(li);

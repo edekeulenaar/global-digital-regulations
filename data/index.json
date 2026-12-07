@@ -195,7 +195,7 @@
     "name": "Central African Republic",
     "slug": "central-african-republic",
     "count": 7,
-    "regional": true
+    "regional": false
   },
   {
     "name": "Chad",
@@ -915,7 +915,7 @@
     "name": "Sahrawi Arab Democratic Republic",
     "slug": "sahrawi-arab-democratic-republic",
     "count": 7,
-    "regional": true
+    "regional": false
   },
   {
     "name": "Saint Kitts and Nevis",
@@ -951,7 +951,7 @@
     "name": "Saudi Arabia",
     "slug": "saudi-arabia",
     "count": 18,
-    "regional": true
+    "regional": false
   },
   {
     "name": "Senegal",
@@ -1179,7 +1179,7 @@
     "name": "United Arab Emirates",
     "slug": "united-arab-emirates",
     "count": 11,
-    "regional": true
+    "regional": false
   },
   {
     "name": "United Kingdom",
