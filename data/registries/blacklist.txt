@@ -1,0 +1,108 @@
+# Blacklist: domains that are not official sources of legal texts (aggregators,
+# commercial databases, encyclopedias, NGOs, law firms, news, academic sites).
+# An entry from one of these may still describe a relevant law, but its URL should be
+# replaced with the official registry URL. One domain per line; subdomains match.
+# The patterns in scripts/classify_sources.py also blacklist wikipedia, blogs,
+# wordpress/medium/blogspot, app stores and .edu/.ac.xx academic hosts (except
+# legal information institutes, which stay unlisted for review).
+# Aggregators and policy trackers
+cis-legislation.com
+dig.watch
+cyberpolicyportal.org
+cyrilla.org
+wilmap.stanford.edu
+dataguidance.com
+bwcimplementation.org
+vertic.org
+policinglaw.info
+rightofassembly.info
+antislaverylaw.ac.uk
+europam.eu
+policehumanrightsresources.org
+ilga.org
+oig.cepal.org
+constituteproject.org
+constitutionnet.org
+aceproject.org
+rti-rating.org
+tobaccocontrollaws.org
+ecolex.org
+observatoriolegislativocele.com
+observatorylatinamerica.org
+policyvault.africa
+ictpolicyafrica.org
+data.opendevelopmentcambodia.net
+myanmar-responsiblebusiness.org
+ppp.worldbank.org
+lpr.adb.org
+# UN-system and other international databases (secondary copies of national laws;
+# still official for the organization's own instruments on regional pages)
+faolex.fao.org
+natlex.ilo.org
+wipo.int
+unodc.org
+refworld.org
+rimap.unhcr.org
+hrlibrary.umn.edu
+legal-tools.org
+undocs.org
+unctad.org
+# Commercial legal databases and translators
+thuvienphapluat.vn
+kodiko.gr
+jogtar.hu
+edilex.fi
+nevo.co.il
+consultant.ru
+garant.ru
+paragraf.rs
+paragraf.ba
+paragraf.me
+vlex.com
+eastlaws.com
+chinalawtranslate.com
+lexology.com
+scribd.com
+# NGOs and advocacy
+article19.org
+icj.org
+menarights.org
+cpj.org
+mfwa.org
+cipesa.org
+eisa.org
+internews.org
+afapdp.org
+internetgovernance.org
+lac.org.na
+placng.org
+# Law firms and consultancies
+dlapiperdataprotection.com
+dlapiper.com
+twobirds.com
+steptoe.com
+mesferlaw.com
+itlawco.com
+kpmg.com
+advokat-prnjavorac.com
+# News, blogs and other
+haitilibre.com
+netsweeper.com
+chilot.wordpress.com
+artificialintelligenceact.eu
+womenlobby.org
+somalilandlaw.com
+botswanalaws.com
+loidici.biz
+vakilsoal.com
+manshurat.org
+academia.edu
+researchgate.net
+pdba.georgetown.edu
+norden.diva-portal.org
+italaw.com
+lawphil.net
+lexpera.com.tr
+warnathgroup.com
+khalidzafar.com
+lpderecho.pe

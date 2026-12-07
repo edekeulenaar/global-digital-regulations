@@ -15,10 +15,6 @@ D = os.path.join(ROOT, 'data')
 NOT_REGIONAL = {'central-african-republic', 'sahrawi-arab-democratic-republic',
                 'saudi-arabia', 'united-arab-emirates'}
 
-SECONDARY = re.compile(r'(wikipedia|dig\.watch|testbook|dataguidance|cyrilla|cyberpolicyportal|'
-    r'wilmap|steptoe|lexology|scribd|academia\.edu|researchgate|blog|medium\.com|womenlobby|'
-    r'hrlibrary|refworld|unhcr|faolex|natlex|wipo|onlinelawconnect|artificialintelligenceact|'
-    r'placng|cis-legislation|legal-tools|globalcyberalliance|ohchr|article19|freedomhouse)', re.I)
 LEGAL = re.compile(r'\b(act|law|loi|ley|lei|gesetz|decree|décret|decreto|code|código|regulation|'
     r'rules|ordinance|order|directive|statute|proclamation|bill|resolution|decision|convention|'
     r'protocol|treaty|agreement|constitution)\b', re.I)
@@ -69,7 +65,8 @@ for c in index:
         if c['regional'] and nt in national_titles: flags.append('regional_copy_of_national')
         # RA-confirmed entries are in scope by definition: only data-quality flags apply.
         conf = bool(p.get('confirmed'))
-        if SECONDARY.search(p.get('domain') or ''): flags.append('secondary_source')
+        # Source class comes from scripts/classify_sources.py (whitelist/blacklist of domains).
+        if p.get('source_class') == 'blacklist': flags.append('blacklisted_source')
         if p.get('url_status') in ('INACTIVE', 'INACCURATE'): flags.append('url_' + p['url_status'].lower())
         if not p.get('has_text') and not conf: flags.append('no_text')
         if not conf and (NON_LEGAL_STRONG.search(title_en) or (NON_LEGAL_WEAK.search(title_en) and not LEGAL.search(title_en))):
@@ -85,7 +82,7 @@ for c in index:
         p['review_flags'] = flags
         if flags:
             report.append({'slug': c['slug'], 'country': d['country'], 'regional': c['regional'],
-                           'id': p['id'], 'confirmed': conf, 'title_en': title_en, 'domain': p.get('domain', ''),
+                           'id': p['id'], 'confirmed': conf, 'source_class': p.get('source_class', ''), 'title_en': title_en, 'domain': p.get('domain', ''),
                            'url': p.get('url', ''), 'year': p['year'] or '', 'flags': ';'.join(flags),
                            'decision (keep/remove/fix)': '', 'reviewer_note': ''})
     with open(os.path.join(D, 'countries', c['slug'] + '.json'), 'w', encoding='utf-8') as f:

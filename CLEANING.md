@@ -10,7 +10,7 @@
 | `duplicate_url` | Same normalized URL (host + path) as an earlier entry for the same country or organization | Remove one, or fix the URL if two different laws point to the same page |
 | `duplicate_title` | Same normalized English title as an earlier entry (checked only if the URL differs) | Remove the duplicate |
 | `regional_copy_of_national` | A regional-organization page lists a title that also appears under a country | Remove from the regional page unless the organization itself adopted it |
-| `secondary_source` | Domain is an aggregator, encyclopedia, law-firm or NGO site, or a UN/WIPO/FAO/ILO database (list in the script) | Replace with the official registry or gazette URL |
+| `blacklisted_source` | `source_class` is `blacklist` (see Source classes below) | Replace with the official registry or gazette URL |
 | `url_inactive` / `url_inaccurate` | Taken from the existing `url_status` | Find a working official URL |
 | `no_text` | `has_text` is false | Fetch the text or remove |
 | `non_legal_document` | Title is a strategy, report, action plan, roadmap or code of conduct. Also news, article, study or guide when the title has no legal-instrument word | Keep only if in scope (soft law), otherwise remove |
@@ -37,3 +37,15 @@ On the site, confirmed entries are listed first with a "✓ Confirmed (RA)" tag 
 Confirmed entries only get data-quality flags (duplicate, URL, secondary source). They are never flagged as off-topic, non-legal or before 1980.
 
 The order to run after new RA data arrives: `python3 scripts/merge_ra_dataset.py path/to/new.csv && python3 scripts/flag_for_review.py`.
+
+# Source classes
+
+`scripts/classify_sources.py` sets `source_class` on every entry. The four classes are `registry`, `official`, `blacklist` and `unlisted`. They are built from `data/registries/registries.csv`, `whitelist.txt`, `blacklist.txt` and the patterns in the script. Domains not yet classified are listed in `data/registries/unlisted_domains.csv`, so they can be added to one of the lists.
+
+The full order to run after any data change:
+
+```
+python3 scripts/merge_ra_dataset.py      # if the RA data changed
+python3 scripts/classify_sources.py
+python3 scripts/flag_for_review.py
+```

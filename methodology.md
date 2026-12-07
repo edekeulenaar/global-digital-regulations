@@ -83,4 +83,55 @@ The dataset has been merged with country-level data from the Varieties of Democr
 
 ## Entries on this website
 
-Entries marked **✓ Confirmed (RA)** were found and coded by the RAs. Greyed-out entries come from the automated search and have not yet been confirmed. Entries may also carry review flags (for example, duplicate or inactive URLs), which are explained in the repository's `CLEANING.md`.
+The website combines two sets of entries.
+
+- Entries marked **✓ Confirmed (RA)** were found and coded by the RAs.
+- Greyed-out entries come from an automated collection made in April and May 2026. In that collection, Gemini with search grounding was asked for each country's policies (prompt above), and each answer was returned as a policy name and a URL. Each URL was then checked: unreachable pages were marked inactive, and pages whose title did not match the policy name were marked inaccurate. The linked document was downloaded and converted to text. These entries have not been confirmed.
+
+Each entry's source website is classed as an **official registry** (listed in the registry list), an **official source** (a government, parliament, official-gazette or regulator website), a **non-official source** (aggregators, commercial databases, encyclopedias, NGOs, law firms, news and academic sites), or an **unverified source** (not yet classified). The lists are in `data/registries/`. Entries may also carry review flags, such as duplicate or inactive URLs, which are explained in the repository's `CLEANING.md`. The "Confirmed regulations only" option in the sidebar hides all unconfirmed entries.
+
+## Proposed query design, December 2026
+
+*This section describes a proposed design. It has not yet been carried out.*
+
+The proposed design replaces open web searches with searches limited to official registries of legislation. Each registry is searched through Google Search with the `site:` operator, using the query in the official language or languages of the country. The registries come from four sources:
+
+| Step | Registries searched | Source of the registry list | Status of the list (7 December 2026) |
+|---|---|---|---|
+| 1 | National legislation databases of EU member states | N-Lex, national database pages (`n-lex.europa.eu/n-lex/info/info-xx`) | 26 links for 23 countries collected. The N-Lex pages for Greece, Portugal, Slovenia and Sweden had no link, so their official journals were added and still need checking |
+| 2 | Legislative websites of non-EU countries | N-Lex, "Legislative websites of non-EU countries" | 65 countries collected (April 2026) |
+| 3 | "Legislative" links for each country | Law Library of Congress, *Guide to Law Online: Nations of the World* | Not yet collected. The site blocks automated access, so the links have to be gathered by hand |
+| 4 | Additional registries identified by the RAs | The RAs' registry list (April 2026), plus the websites of the laws in the RA-coded dataset | 313 links for 180 countries in the RA list, and 93 websites for 54 countries in the RA-coded dataset |
+
+The combined list is in `data/registries/registries.csv`, with one row per country, source and URL. It currently covers 185 countries and organizations.
+
+### Queries
+
+For each registry, the search uses the query on this page under "Registry search", translated into each official language of the country. Translations prepared in April 2026 exist for each country, but they were made from an earlier draft of the query that still included the artificial-intelligence terms. They need to be updated to match the current query.
+
+### Cleaning the May 2026 entries
+
+A whitelist and a blacklist of website domains are used to clean both the existing automated entries and the results of new searches. They are in `data/registries/whitelist.txt` and `data/registries/blacklist.txt`, and are applied by `scripts/classify_sources.py`. The first matching rule decides an entry's class:
+
+1. **Official registry**: the domain is in the registry list.
+2. **Non-official source**: the domain is on the blacklist. This covers aggregators, commercial legal databases, encyclopedias, NGOs, law firms, news and academic sites. It also covers UN-system databases that host copies of national laws (such as FAOLEX, NATLEX and WIPO Lex). Those databases still count as official for an organization's own instruments on regional pages.
+3. **Official source**: the domain is on the whitelist or matches a government pattern (for example `.gov.xx`, `.gob.xx`, `.gouv.xx`, or names containing "parliament" or "gazette"). On regional-organization pages, the organization's own websites also count.
+4. **Unverified source**: everything else. These domains are listed with their entry counts in `data/registries/unlisted_domains.csv`, so that each one can be added to the whitelist or the blacklist.
+
+Applied to the 4,287 unconfirmed entries, the rules classed 816 as official registries, 1,526 as official sources, 736 as non-official sources and 1,209 as unverified (887 distinct domains). Entries from non-official sources are flagged for review rather than removed, because many describe relevant laws. For those, the official URL should be found.
+
+## Planned collection protocol
+
+*This section describes a planned protocol based on scripts already used in the project. It has not yet been carried out.*
+
+Searches are run through a Google Search API offered on RapidAPI (`google-search116`). The protocol follows `search_registries.py`, which was used for an April 2026 trial (9,262 results from 174 registry sites in 129 countries), and `google_search_collector.py`.
+
+1. **Input.** One row per country and registry from `data/registries/registries.csv`, joined with the country's official languages and translated queries.
+2. **Query.** `site:<registry> <query>` is sent once in each official language and once in English. Wildcards (`*`) are removed because the API does not support them. Each request sets the country (`gl`) and interface language (`hl`).
+3. **Pagination.** Results are requested 10 at a time, up to 100 per query. Collection stops early when a page returns fewer than 10 results.
+4. **Rate and resumption.** Requests are spaced about 0.7 seconds apart. Completed (country, registry, language) searches are recorded, so an interrupted run resumes where it stopped. Output is saved every 25 searches.
+5. **Output.** One row per result: country, language, registry, query, query language, result URL, title and snippet. Duplicate URLs are removed.
+6. **Cleaning.** Each result's domain is classed with the whitelist and blacklist. Results are compared with the RA-confirmed entries, which serve as the benchmark the project team agreed on.
+7. **Documents.** Retained results are downloaded and converted to text, as for the May 2026 collection (`download_policies.py`, `check_urls.py`).
+
+The API key is kept outside the code, in an environment variable, and is not stored in this repository.

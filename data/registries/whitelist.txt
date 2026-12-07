@@ -1,0 +1,70 @@
+# Whitelist: domains treated as official sources of legal texts.
+# One domain per line; a line also matches its subdomains. Text after "#" is a note.
+# Applied together with (1) every domain in registries.csv and (2) the official-domain
+# patterns in scripts/classify_sources.py (government TLDs such as .gov.xx, .gob.xx,
+# .gouv.xx, .go.xx, .govt.xx, .gv.xx, .admin.ch; parliament/gazette/legislation names).
+# Below: official sites that those patterns miss, found among the May 2026 entries.
+adilet.zan.kz            # Kazakhstan, Ministry of Justice legal database
+legalinfo.mn             # Mongolia, unified legal information system
+rmiparliament.org        # Marshall Islands parliament
+grenadaparliament.gd     # Grenada parliament
+gesetze.li               # Liechtenstein, official legal database
+lrs.lt                   # Lithuania, Seimas
+arlis.am                 # Armenia, official legal information system
+mmk.tj                   # Tajikistan, National Center for Legislation
+qanoon.om                # Oman, Ministry of Justice legal portal
+legimonaco.mc            # Monaco, official legal database
+regjeringen.no           # Norway, government
+regeringen.se            # Sweden, government
+riksdagen.se             # Sweden, parliament
+gzk.rks-gov.net          # Kosovo, official gazette
+consigliograndeegenerale.sm  # San Marino, parliament
+elaw.klri.re.kr          # South Korea, Korea Legislation Research Institute (state body)
+sgg-mali.ml              # Mali, General Secretariat of the Government
+sgg.cg                   # Congo, General Secretariat of the Government
+tuvalu-legislation.tv    # Tuvalu, official legislation database
+almeezan.qa              # Qatar, Ministry of Justice legal portal
+althingi.is              # Iceland, parliament
+stjornarradid.is         # Iceland, government
+island.is                # Iceland, government portal
+joradp.dz                # Algeria, official journal
+consellgeneral.ad        # Andorra, parliament
+oireachtas.ie            # Ireland, parliament
+narodne-novine.nn.hr     # Croatia, official gazette
+u.ae                     # United Arab Emirates, government portal
+president.az             # Azerbaijan, presidency
+vaticanstate.va          # Vatican City State
+jus.br                   # Brazil, judiciary (e.g., tse.jus.br)
+leg.br                   # Brazil, legislature (e.g., camara.leg.br)
+leychile.cl              # Chile, Library of Congress legal database
+jerseylaw.je             # Jersey, official legal information board
+guernseylegalresources.gg  # Guernsey, official legal resources
+minv.sk                  # Slovakia, Ministry of Interior
+crtc.gc.ca               # Canada, broadcasting and telecom regulator
+kenyalaw.org             # Kenya, National Council for Law Reporting (state body)
+# Communications and media regulators
+bocra.org.bw
+icta.mu
+ucc.co.ug
+ntrc.vc
+pura.gm
+haca.ci
+artci.ci
+nmhh.hu
+esccom.org.sz
+fjolmidlanefnd.is
+cmc.iq
+pcpd.org.hk
+urcabahamas.bs
+cnam.ie
+die-medienanstalten.de
+gc.ca                    # Canada, federal government (e.g., justice.gc.ca)
+public.lu                # Luxembourg, government
+regierung.li             # Liechtenstein, government
+just.ro                  # Romania, Ministry of Justice
+dataprotection.ro        # Romania, data protection authority
+sri.ro                   # Romania, intelligence service
+incv.cv                  # Cape Verde, national press (official bulletin)
+palaugov.pw              # Palau, government
+art.cm                   # Cameroon, telecom regulator
+macra.mw                 # Malawi, communications regulator
