@@ -545,3 +545,14 @@ mark { background: #FFF3AA; color: inherit; border-radius: 2px; padding: 0 1px; 
   .pane { position: static; opacity: 1; pointer-events: auto; }
   .pane:not(.active) { display: none; }
 }
+
+/* ── RA-confirmed vs automated entries ─────────────────────────────────── */
+.pl-tag.tag-confirmed { border-color: #9FCB98; color: #2E6B28; background: #EAF5E7; font-weight: 600; }
+.pl-tag.tag-code { border-color: #D3CCE6; color: #4E3F7A; background: #F5F2FB; }
+#policy-list li.unconfirmed, .sr-item.unconfirmed { opacity: .5; }
+#policy-list li.unconfirmed:hover, .sr-item.unconfirmed:hover { opacity: .85; }
+.cc-confirmed { color: #2E6B28; font-weight: 600; }
+#ra-coding { margin: 0 0 28px; padding: 16px 18px; border: 1px solid #CFE3CB; border-radius: 8px; background: #F7FBF6; }
+#ra-coding h3 { margin: 0 0 10px; font-size: 1rem; font-weight: 600; }
+.ra-table td { padding: 3px 12px 3px 0; vertical-align: top; font-size: .85rem; }
+.ra-table .pl-tag { display: inline-block; margin: 0 4px 4px 0; }

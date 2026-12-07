@@ -22,3 +22,18 @@ The script also sets `regional: false` in `data/index.json` for four countries t
 `data/review/flagged_entries.csv` lists every flagged entry with empty `decision (keep/remove/fix)` and `reviewer_note` columns, for the review itself. The site shows flags as ⚑ tags, and a country page has a "Hide entries flagged for review" box.
 
 Re-run after editing data: `python3 scripts/flag_for_review.py` (no dependencies; safe to run more than once).
+
+# RA-confirmed entries
+
+`scripts/merge_ra_dataset.py` reads the RA-coded dataset (`data/ra/content_data_2026-09-30.csv`: 241 laws, 55 countries, received 30 Sep 2026). For each law it looks for an existing entry in the same country:
+
+- A match is the most similar English title, with difflib ratio ≥ 0.8. A shared URL adds 0.15 when the title ratio is at least 0.5.
+- There is no match when the titles cite numbers that don't fit together, or when only one of the two titles is an amendment.
+
+A matched entry gets `confirmed: true` and an `ra` block with the RA coding (year, dates, legal instrument, content addressed, enforcement, entity and technology targeted). An RA law with no match is added as a new entry with id `ra-<row>` and no stored text.
+
+On the site, confirmed entries are listed first with a "✓ Confirmed (RA)" tag and their content codes. Entries from the automated search are greyed out. The sidebar shows how many entries in each country are confirmed.
+
+Confirmed entries only get data-quality flags (duplicate, URL, secondary source). They are never flagged as off-topic, non-legal or before 1980.
+
+The order to run after new RA data arrives: `python3 scripts/merge_ra_dataset.py path/to/new.csv && python3 scripts/flag_for_review.py`.

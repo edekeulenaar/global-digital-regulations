@@ -67,22 +67,25 @@ for c in index:
         elif nt and nt in seen_title: flags.append('duplicate_title')
         seen_url.add(nu); seen_title.add(nt)
         if c['regional'] and nt in national_titles: flags.append('regional_copy_of_national')
+        # RA-confirmed entries are in scope by definition: only data-quality flags apply.
+        conf = bool(p.get('confirmed'))
         if SECONDARY.search(p.get('domain') or ''): flags.append('secondary_source')
         if p.get('url_status') in ('INACTIVE', 'INACCURATE'): flags.append('url_' + p['url_status'].lower())
-        if not p.get('has_text'): flags.append('no_text')
-        if NON_LEGAL_STRONG.search(title_en) or (NON_LEGAL_WEAK.search(title_en) and not LEGAL.search(title_en)):
+        if not p.get('has_text') and not conf: flags.append('no_text')
+        if not conf and (NON_LEGAL_STRONG.search(title_en) or (NON_LEGAL_WEAK.search(title_en) and not LEGAL.search(title_en))):
             flags.append('non_legal_document')
         # Only judge topic from a Latin-script English title; untranslated titles are left alone.
-        if (p.get('translated') and p['translated'] != p.get('policy') and title_en.isascii()
+        if (not conf and p.get('translated') and p['translated'] != p.get('policy') and title_en.isascii()
                 and not TOPIC.search(both)):
             flags.append('off_topic_candidate')
         ys = YEAR.findall(both)
-        p['year'] = int(ys[-1]) if ys else None
-        if p['year'] and p['year'] < 1980: flags.append('before_1980')
+        if not (conf and p.get('year')):  # keep the RA-coded year of adoption
+            p['year'] = int(ys[-1]) if ys else None
+        if p['year'] and p['year'] < 1980 and not conf: flags.append('before_1980')
         p['review_flags'] = flags
         if flags:
             report.append({'slug': c['slug'], 'country': d['country'], 'regional': c['regional'],
-                           'id': p['id'], 'title_en': title_en, 'domain': p.get('domain', ''),
+                           'id': p['id'], 'confirmed': conf, 'title_en': title_en, 'domain': p.get('domain', ''),
                            'url': p.get('url', ''), 'year': p['year'] or '', 'flags': ';'.join(flags),
                            'decision (keep/remove/fix)': '', 'reviewer_note': ''})
     with open(os.path.join(D, 'countries', c['slug'] + '.json'), 'w', encoding='utf-8') as f:
