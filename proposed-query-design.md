@@ -1,95 +1,108 @@
 # Proposed query design, December 2026
 
-*Proposal for discussion. It has not been adopted or carried out. For the methods used so far, see "Queries & methodology". Files marked "local" are in the project folder and not yet in this repository.*
+*Proposal for discussion. Not yet adopted.*
 
-## Workflow
+## Procedure
 
-### Step 1. Build the list of registries
-
-One row per country, source and registry URL.
-
-| Source | Status (7 Dec 2026) |
-|---|---|
-| N-Lex, EU countries ([n-lex.europa.eu/n-lex/index](https://n-lex.europa.eu/n-lex/index)) | 26 links, 23 countries. Greece, Portugal, Slovenia and Sweden added by hand, to check |
-| N-Lex, non-EU countries ([related links](https://n-lex.europa.eu/n-lex/related_links/related_links)) | 65 countries (April 2026) |
-| Law Library of Congress, [Guide to Law Online](https://www.loc.gov/research-centers/law-library-of-congress/researcher-resources/guide-to-law-online/nations-of-the-world/) | Not collected. Blocks automated access, so links must be gathered by hand |
-| Registries identified by the RAs, plus websites of laws in the RA-coded dataset | 313 links for 180 countries, plus 93 websites for 54 countries |
-
-- Output: [`data/registries/registries.csv`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/registries/registries.csv) (185 countries and organizations)
-- Inputs (local): `Official registries - Country Status.csv`, `nlex_scraped.csv`, `scrape_nlex.py`
-
-### Step 2. Build the queries
-
-Ludvig Norman's query of 23 April 2026, in each country's legislative language(s) and in English. Wildcards are dropped.
-
-- Terms in 68 languages: [`data/queries/query_terms.tsv`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/queries/query_terms.tsv) (machine-drafted, to be checked by a speaker or RA)
-- Script: [`scripts/build_queries.py`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/scripts/build_queries.py)
-- Output: [`data/queries/queries_by_country.csv`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/queries/queries_by_country.csv) (419 queries, 250 countries and organizations)
-- April 2026 language choices, for comparison: [`data/queries/country_languages_april_2026.csv`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/queries/country_languages_april_2026.csv)
-
-### Step 3. Google Search on the registries
-
-`site:<registry> <query>` for every registry in Step 1 and every query in Step 2, through the RapidAPI Google Search API (`google-search116`).
-
-- Up to 100 results per query (10 per page), about 0.7 s between requests, resumable, saved every 25 searches
-- Output: one row per result (country, language, registry, query, URL, title, snippet), duplicate URLs removed
-- Scripts (local): `search_registries.py` (April 2026 trial: 9,262 results from 174 registries in 129 countries), `google_search_collector.py`
-
-### Step 4. N-Lex multi-country search (EU only)
-
-The same terms through the [N-Lex aggregated search](https://n-lex.europa.eu/n-lex/aggregated-search), which covers 20 member states and the UK. Results are compared with Step 3 for those countries. Full words only (no truncation).
-
-### Step 5. Whitelist: keep results from official sources
-
-A result is kept as official when its domain is a registry from Step 1, is on the whitelist, or matches a government pattern (`.gov.xx`, `.gob.xx`, `.gouv.xx`, "parliament", "gazette").
-
-- List: [`data/registries/whitelist.txt`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/registries/whitelist.txt)
-- Script: [`scripts/classify_sources.py`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/scripts/classify_sources.py)
-
-### Step 6. Blacklist: clean the earlier (April and May 2026) entries
-
-The same script classes the existing automated entries. Domains on the blacklist (aggregators, commercial databases, encyclopedias, NGOs, law firms, news, academic sites, UN copies of national laws) are flagged. Domains on neither list go to a review list, to be added to one or the other.
-
-- List: [`data/registries/blacklist.txt`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/registries/blacklist.txt)
-- Domains to decide: [`data/registries/unlisted_domains.csv`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/registries/unlisted_domains.csv) (887 domains)
-- Result on 4,287 unconfirmed entries: 816 registry, 1,526 official, 736 non-official, 1,209 unverified
-
-### Step 7. Flag entries for review
-
-Duplicates, regional copies of national laws, blacklisted sources, dead links, missing text, non-legal documents, off-topic candidates and laws before 1980 are flagged, not deleted.
-
-- Script: [`scripts/flag_for_review.py`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/scripts/flag_for_review.py)
-- Output: [`data/review/flagged_entries.csv`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/review/flagged_entries.csv) (keep/remove decisions)
-
-### Step 8. Compare with the RA-confirmed laws
-
-Results are matched to the RA-coded dataset, the agreed benchmark. Matches are marked confirmed; RA laws not found are added.
-
-- Script: [`scripts/merge_ra_dataset.py`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/scripts/merge_ra_dataset.py)
-
-### Step 9. Download and check documents
-
-Retained results are downloaded, converted to text and checked for dead links.
-
-- Scripts (local): `download_policies.py`, `check_urls.py`
-
-### Step 10. Publish
-
-Country files are updated in [`data/countries/`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/countries) and [`data/index.json`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/index.json). Run order: Step 2 → 3 → 5–6 → 8 → 7.
-
-## Files
-
-| File | Step | What it is |
+| Step | What it does | Files |
 |---|---|---|
-| [`data/registries/registries.csv`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/registries/registries.csv) | 1, 3, 5 | Registry list |
-| [`data/queries/query_terms.tsv`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/queries/query_terms.tsv) | 2 | Query terms by language |
-| [`data/queries/queries_by_country.csv`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/queries/queries_by_country.csv) | 2, 3 | Queries by country |
-| [`data/queries/prompt_templates.tsv`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/queries/prompt_templates.tsv) | (not used) | Gemini prompt with Ludvig's "acts" and "fines", 58 languages, machine-drafted |
-| [`data/registries/whitelist.txt`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/registries/whitelist.txt) | 5 | Official domains |
-| [`data/registries/blacklist.txt`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/registries/blacklist.txt) | 6 | Non-official domains |
-| [`data/registries/unlisted_domains.csv`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/registries/unlisted_domains.csv) | 6 | Domains to decide |
-| [`data/review/flagged_entries.csv`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/review/flagged_entries.csv) | 7 | Entries to review |
-| [`scripts/build_queries.py`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/scripts/build_queries.py) | 2 | Builds queries |
-| [`scripts/classify_sources.py`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/scripts/classify_sources.py) | 5, 6 | Applies whitelist and blacklist |
-| [`scripts/flag_for_review.py`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/scripts/flag_for_review.py) | 7 | Flags entries |
-| [`scripts/merge_ra_dataset.py`](https://github.com/edekeulenaar/global-digital-regulations/blob/main/scripts/merge_ra_dataset.py) | 8 | Matches RA dataset |
+| 1. Google Search | Searches each official registry with `site:`, once in the country's legislative language and once in English | [registries.csv](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/registries/registries.csv), [queries_by_country.csv](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/queries/queries_by_country.csv) |
+| 2. Whitelist | Keeps results from official domains | [whitelist.txt](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/registries/whitelist.txt), [classify_sources.py](https://github.com/edekeulenaar/global-digital-regulations/blob/main/scripts/classify_sources.py) |
+| 3. Blacklist | Flags results and April–May 2026 entries from non-official domains | [blacklist.txt](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/registries/blacklist.txt), [unlisted_domains.csv](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/registries/unlisted_domains.csv) |
+
+## Step 1. Google Search
+
+**Query (English).** Every country is searched with this query, and with its translation (Ludvig Norman, 23 April 2026):
+
+```
+("digital" OR "online" OR "internet" OR "tech" OR "technology" OR "ICT" OR "information technology" OR "algorithmic" OR "online content" OR "online platform" OR "social media" OR "digital service" OR "online intermediary" OR "search engine") AND ("law" OR "legislation" OR "act" OR "regulation" OR "directive" OR "policy" OR "statute" OR "bill" OR "order" OR "ordinance")
+```
+
+**Search string** = `site:<registry domain>` + query. One example for each registry source:
+
+EU registry (from [N-Lex EU](https://n-lex.europa.eu/n-lex/index)), France, French:
+```
+site:legifrance.gouv.fr ("numérique" OR "en ligne" OR "internet" OR "tech" OR "technologie" OR "TIC" OR "technologies de l'information" OR "algorithmique" OR "contenu en ligne" OR "plateforme en ligne" OR "réseaux sociaux" OR "service numérique" OR "intermédiaire en ligne" OR "moteur de recherche") AND ("loi" OR "législation" OR "acte" OR "règlement" OR "directive" OR "politique" OR "statut" OR "projet de loi" OR "arrêté" OR "ordonnance")
+```
+
+Non-EU registry (from [N-Lex non-EU](https://n-lex.europa.eu/n-lex/related_links/related_links)), Kenya, English:
+```
+site:kenyalawreports.or.ke ("digital" OR "online" OR "internet" OR "tech" OR "technology" OR "ICT" OR "information technology" OR "algorithmic" OR "online content" OR "online platform" OR "social media" OR "digital service" OR "online intermediary" OR "search engine") AND ("law" OR "legislation" OR "act" OR "regulation" OR "directive" OR "policy" OR "statute" OR "bill" OR "order" OR "ordinance")
+```
+
+Registry added by the RAs, Brazil, Portuguese:
+```
+site:camara.leg.br ("digital" OR "online" OR "internet" OR "tecnologia" OR "TIC" OR "tecnologia da informação" OR "algorítmico" OR "conteúdo online" OR "plataforma online" OR "redes sociais" OR "serviço digital" OR "intermediário online" OR "motor de busca") AND ("lei" OR "legislação" OR "ato" OR "regulamento" OR "diretiva" OR "política" OR "estatuto" OR "projeto de lei" OR "portaria" OR "decreto")
+```
+
+- All 419 queries (250 countries and organizations, 68 languages): [queries_by_country.csv](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/queries/queries_by_country.csv)
+- All registries (185 countries and organizations): [registries.csv](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/registries/registries.csv)
+
+## Step 2. Whitelist
+
+A result is **kept** if its domain matches any of these:
+
+| Rule | Example |
+|---|---|
+| Domain is a registry in [registries.csv](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/registries/registries.csv) | `legifrance.gouv.fr` |
+| Domain is on [whitelist.txt](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/registries/whitelist.txt) (70 domains) | `adilet.zan.kz` |
+| Government domain: `.gov.xx`, `.gob.xx`, `.gouv.xx`, `.govt.xx`, `.go.xx`, `.gv.xx`, `.admin.ch` | `meity.gov.in` |
+| Name contains parliament, parlamento, assemblee, senado, gazette, gaceta, diariooficial, legislation, etc. | `parlament.al` |
+
+Sample of [whitelist.txt](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/registries/whitelist.txt):
+```
+adilet.zan.kz            # Kazakhstan, Ministry of Justice legal database
+legalinfo.mn             # Mongolia, unified legal information system
+rmiparliament.org        # Marshall Islands parliament
+grenadaparliament.gd     # Grenada parliament
+gesetze.li               # Liechtenstein, official legal database
+lrs.lt                   # Lithuania, Seimas
+```
+
+## Step 3. Blacklist
+
+A result is **flagged** (not deleted) if its domain matches any of these. The same rules are applied to the April–May 2026 entries already on this site.
+
+| Rule | Example |
+|---|---|
+| Domain is on [blacklist.txt](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/registries/blacklist.txt) (108 domains: aggregators, commercial databases, NGOs, law firms, news, UN copies of national laws) | `dig.watch` |
+| Wikipedia, blogs, WordPress, Medium, Substack, app stores | `en.wikipedia.org` |
+| Academic hosts: `.edu`, `.ac.xx` (legal information institutes excepted) | `antislaverylaw.ac.uk` |
+
+Sample of [blacklist.txt](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/registries/blacklist.txt):
+```
+cis-legislation.com
+dig.watch
+cyberpolicyportal.org
+cyrilla.org
+wilmap.stanford.edu
+dataguidance.com
+bwcimplementation.org
+vertic.org
+```
+
+Domains on neither list (887) need a decision: [unlisted_domains.csv](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/registries/unlisted_domains.csv). Flagged entries: [flagged_entries.csv](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/review/flagged_entries.csv).
+
+Result on the 4,287 unconfirmed entries:
+
+| Class | Entries |
+|---|---|
+| Official registry | 816 |
+| Official (whitelist) | 1,526 |
+| Non-official (blacklist) | 736 |
+| Unverified (neither list) | 1,209 |
+
+<details>
+<summary><strong>Details</strong></summary>
+
+**Registry sources (7 Dec 2026).** N-Lex EU: 26 links, 23 countries; Greece, Portugal, Slovenia, Sweden added by hand, to check. N-Lex non-EU: 65 countries. Law Library of Congress [Guide to Law Online](https://www.loc.gov/research-centers/law-library-of-congress/researcher-resources/guide-to-law-online/nations-of-the-world/): not collected, blocks automated access. RA registry list: 313 links, 180 countries, plus 93 websites from the RA-coded dataset.
+
+**N-Lex search.** The [N-Lex aggregated search](https://n-lex.europa.eu/n-lex/aggregated-search) covers 20 EU countries and the UK and can be compared with Step 1 for those countries. Full words only.
+
+**Queries.** Translations machine-drafted (Dec 2026), to be checked by a speaker or RA: [query_terms.tsv](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/queries/query_terms.tsv), built by [build_queries.py](https://github.com/edekeulenaar/global-digital-regulations/blob/main/scripts/build_queries.py). Wildcards dropped. April 2026 language choices: [country_languages_april_2026.csv](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/queries/country_languages_april_2026.csv). Gemini prompt with "acts" and "fines" (not used here): [prompt_templates.tsv](https://github.com/edekeulenaar/global-digital-regulations/blob/main/data/queries/prompt_templates.tsv).
+
+**Collection.** RapidAPI `google-search116`; up to 100 results per query; 0.7 s between requests; resumable. Local scripts: `search_registries.py`, `google_search_collector.py`, then `download_policies.py`, `check_urls.py`.
+
+**After cleaning.** [flag_for_review.py](https://github.com/edekeulenaar/global-digital-regulations/blob/main/scripts/flag_for_review.py) flags duplicates, dead links and pre-1980 laws; [merge_ra_dataset.py](https://github.com/edekeulenaar/global-digital-regulations/blob/main/scripts/merge_ra_dataset.py) matches results to the RA-confirmed laws.
+
+</details>
