@@ -56,6 +56,20 @@ document.querySelectorAll('#about-list li, #proposal-list li').forEach(li =>
   li.addEventListener('click', () => showMethods(null, li.dataset.anchor || '', li.dataset.page)));
 $('welcome-methods-link').addEventListener('click', e => showMethods(e));
 
+/* ── Text size (remembered between visits) ─────────────────────────────── */
+const FONT_STEPS = [87.5, 100, 112.5, 125, 137.5, 150];   // % of the browser default
+let fontStep = FONT_STEPS.indexOf(Number(localStorage.getItem('gdr-font-size')));
+if (fontStep < 0) fontStep = 1;
+function applyFontSize() {
+  document.documentElement.style.fontSize = FONT_STEPS[fontStep] + '%';
+  $('font-smaller').disabled = fontStep === 0;
+  $('font-larger').disabled  = fontStep === FONT_STEPS.length - 1;
+  try { localStorage.setItem('gdr-font-size', FONT_STEPS[fontStep]); } catch {}
+}
+$('font-smaller').addEventListener('click', () => { if (fontStep > 0) { fontStep--; applyFontSize(); } });
+$('font-larger').addEventListener('click',  () => { if (fontStep < FONT_STEPS.length - 1) { fontStep++; applyFontSize(); } });
+applyFontSize();
+
 /* ── Confirmed-only filter ──────────────────────────────────────────────── */
 $('confirmed-only').addEventListener('change', e => {
   state.confirmedOnly = e.target.checked;
