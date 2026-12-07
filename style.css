@@ -558,17 +558,17 @@ mark { background: #FFF3AA; color: inherit; border-radius: 2px; padding: 0 1px; 
 .ra-table .pl-tag { display: inline-block; margin: 0 4px 4px 0; }
 
 /* ── Methodology page and "About the data" sidebar section ───────────────── */
-#about-list li {
+#about-list li, #proposal-list li {
   padding: 6px 16px;
   font-size: .88rem;
   cursor: pointer;
   transition: background var(--transition);
   user-select: none;
 }
-#about-list li.sub { padding-left: 28px; font-size: .8rem; color: var(--text-2); }
-#about-list li:hover { background: var(--hover-bg); }
-#about-list li.active { background: var(--active-bg); font-weight: 500; }
-#about-list { margin-bottom: 6px; }
+#about-list li.sub, #proposal-list li.sub { padding-left: 28px; font-size: .8rem; color: var(--text-2); }
+#about-list li:hover, #proposal-list li:hover { background: var(--hover-bg); }
+#about-list li.active, #proposal-list li.active { background: var(--active-bg); font-weight: 500; }
+#about-list, #proposal-list { margin-bottom: 6px; }
 #confirmed-only-wrap {
   display: flex; align-items: center; gap: 6px; margin-top: 10px;
   font-size: .8rem; color: var(--text-2); cursor: pointer; user-select: none;

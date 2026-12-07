@@ -34,26 +34,26 @@ function showPane(id) {
 }
 
 /* ── Methodology page ─────────────────────────────────────────────────── */
-async function showMethods(e, anchor = '') {
+async function showMethods(e, anchor = '', page = 'methodology') {
   if (e && e.preventDefault) e.preventDefault();
   const el = $('methods-text');
-  if (!el.dataset.loaded) {
+  if (el.dataset.loaded !== page) {
     try {
-      const r = await fetch('methodology.md');
+      const r = await fetch(page + '.md');
       el.innerHTML = marked.parse(await r.text());
       el.querySelectorAll('h1, h2, h3').forEach(h => { h.id = slugify(h.textContent); });
-      el.dataset.loaded = '1';
-    } catch { el.textContent = 'Could not load the methodology page.'; }
+      el.dataset.loaded = page;
+    } catch { el.textContent = 'Could not load this page.'; }
   }
-  document.querySelectorAll('#country-list li, #regional-list li, #about-list li').forEach(li =>
-    li.classList.toggle('active', li.dataset.page === 'methods' && (li.dataset.anchor || '') === anchor));
+  document.querySelectorAll('#country-list li, #regional-list li, #about-list li, #proposal-list li').forEach(li =>
+    li.classList.toggle('active', li.dataset.page === page && (li.dataset.anchor || '') === anchor));
   state.currentCountry = null;
   showPane('pane-methods');
   const target = anchor ? document.getElementById(anchor) : null;
   $('pane-methods').scrollTop = target ? target.offsetTop - 24 : 0;
 }
-document.querySelectorAll('#about-list li').forEach(li =>
-  li.addEventListener('click', () => showMethods(null, li.dataset.anchor || '')));
+document.querySelectorAll('#about-list li, #proposal-list li').forEach(li =>
+  li.addEventListener('click', () => showMethods(null, li.dataset.anchor || '', li.dataset.page)));
 $('welcome-methods-link').addEventListener('click', e => showMethods(e));
 
 /* ── Confirmed-only filter ──────────────────────────────────────────────── */
