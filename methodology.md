@@ -118,7 +118,7 @@ The search uses the query under "Registry search" on this page. That query is Lu
 
 The query translations made in April 2026 came from the earlier draft and still contained the removed terms. They have been replaced as follows:
 
-- `data/queries/query_terms.tsv` holds the revised terms in 73 languages and scripts. The translations were drafted by Claude in December 2026 and are to be checked by a speaker or an RA before use.
+- `data/queries/query_terms.tsv` holds the revised terms in 68 languages and scripts. The translations were drafted by Claude in December 2026 and are to be checked by a speaker or an RA before use.
 - `scripts/build_queries.py` combines them into one query per country and language, in `data/queries/queries_by_country.csv`. That gives 419 queries for 250 countries and organizations.
 - Each country is searched in its main legislative language and in English.
 - Where the April 2026 choice was not a language in which laws are published, the language was changed. Abkhazia, South Ossetia and Transnistria use Russian, Burkina Faso and Niger use French, and Vanuatu uses French alongside English. Countries that publish laws in several languages are searched in each of them, for example Belgium, Switzerland and the Central Asian republics.
