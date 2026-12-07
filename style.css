@@ -23,7 +23,7 @@ html, body { height: 100%; }
 
 body {
   font-family: var(--serif);
-  font-size: 16px;
+  font-size: 1rem;
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
@@ -592,3 +592,14 @@ mark { background: #FFF3AA; color: inherit; border-radius: 2px; padding: 0 1px; 
 .pl-tag.src-registry, .pl-tag.src-official { border-color: #C9DCEB; color: #2D5B80; background: #F1F7FC; }
 .pl-tag.src-blacklist { border-color: #E5C8C8; color: #8B3A3A; background: #FBF0F0; }
 .pl-tag.src-unlisted { border-style: dashed; }
+
+/* ── Font-size control ──────────────────────────────────────────────────── */
+#sidebar-options { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+#sidebar-options #confirmed-only-wrap { margin-top: 0; }
+#font-size-ctrl { display: flex; gap: 4px; flex: 0 0 auto; }
+#font-size-ctrl button {
+  font: inherit; font-size: .75rem; line-height: 1; padding: 4px 7px; cursor: pointer;
+  color: var(--text-2); background: transparent; border: 1px solid var(--border); border-radius: 5px;
+}
+#font-size-ctrl button:hover:not(:disabled) { color: var(--text); border-color: var(--text-3); }
+#font-size-ctrl button:disabled { opacity: .4; cursor: default; }
