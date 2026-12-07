@@ -3,1500 +3,1750 @@
     "name": "Abkhazia",
     "slug": "abkhazia",
     "count": 11,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Afghanistan",
     "slug": "afghanistan",
     "count": 10,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Albania",
     "slug": "albania",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 1
   },
   {
     "name": "Algeria",
     "slug": "algeria",
     "count": 10,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Andorra",
     "slug": "andorra",
     "count": 11,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Angola",
     "slug": "angola",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Antigua and Barbuda",
     "slug": "antigua-and-barbuda",
     "count": 34,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Argentina",
     "slug": "argentina",
-    "count": 19,
-    "regional": false
+    "count": 24,
+    "regional": false,
+    "confirmed": 6
   },
   {
     "name": "Armenia",
     "slug": "armenia",
     "count": 15,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Australia",
     "slug": "australia",
-    "count": 25,
-    "regional": false
+    "count": 30,
+    "regional": false,
+    "confirmed": 6
   },
   {
     "name": "Azerbaijan",
     "slug": "azerbaijan",
     "count": 15,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Bahamas",
     "slug": "bahamas",
     "count": 10,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Bahrain",
     "slug": "bahrain",
-    "count": 15,
-    "regional": false
+    "count": 18,
+    "regional": false,
+    "confirmed": 3
   },
   {
     "name": "Bangladesh",
     "slug": "bangladesh",
-    "count": 14,
-    "regional": false
+    "count": 15,
+    "regional": false,
+    "confirmed": 5
   },
   {
     "name": "Barbados",
     "slug": "barbados",
     "count": 17,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Belarus",
     "slug": "belarus",
     "count": 14,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Belgium",
     "slug": "belgium",
-    "count": 21,
-    "regional": false
+    "count": 27,
+    "regional": false,
+    "confirmed": 7
   },
   {
     "name": "Belize",
     "slug": "belize",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Benin",
     "slug": "benin",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Bhutan",
     "slug": "bhutan",
     "count": 10,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Bolivia",
     "slug": "bolivia",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Bosnia and Herzegovina",
     "slug": "bosnia-and-herzegovina",
     "count": 16,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Botswana",
     "slug": "botswana",
     "count": 21,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Brazil",
     "slug": "brazil",
-    "count": 18,
-    "regional": false
+    "count": 21,
+    "regional": false,
+    "confirmed": 3
   },
   {
     "name": "Brunei",
     "slug": "brunei",
     "count": 13,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Bulgaria",
     "slug": "bulgaria",
     "count": 15,
-    "regional": false
+    "regional": false,
+    "confirmed": 2
   },
   {
     "name": "Burkina Faso",
     "slug": "burkina-faso",
     "count": 19,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Burundi",
     "slug": "burundi",
     "count": 9,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Cambodia",
     "slug": "cambodia",
     "count": 11,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Cameroon",
     "slug": "cameroon",
     "count": 21,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Canada",
     "slug": "canada",
-    "count": 25,
-    "regional": false
+    "count": 26,
+    "regional": false,
+    "confirmed": 1
   },
   {
     "name": "Cape Verde",
     "slug": "cape-verde",
-    "count": 12,
-    "regional": false
+    "count": 15,
+    "regional": false,
+    "confirmed": 3
   },
   {
     "name": "Central African Republic",
     "slug": "central-african-republic",
     "count": 7,
-    "regional": true
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Chad",
     "slug": "chad",
     "count": 11,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Chile",
     "slug": "chile",
     "count": 17,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "China",
     "slug": "china",
-    "count": 30,
-    "regional": false
+    "count": 50,
+    "regional": false,
+    "confirmed": 23
   },
   {
     "name": "Colombia",
     "slug": "colombia",
-    "count": 23,
-    "regional": false
+    "count": 25,
+    "regional": false,
+    "confirmed": 3
   },
   {
     "name": "Comoros",
     "slug": "comoros",
     "count": 7,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Cook Islands",
     "slug": "cook-islands",
     "count": 10,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Costa Rica",
     "slug": "costa-rica",
-    "count": 16,
-    "regional": false
+    "count": 17,
+    "regional": false,
+    "confirmed": 1
   },
   {
     "name": "Croatia",
     "slug": "croatia",
     "count": 16,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Cuba",
     "slug": "cuba",
     "count": 13,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Cyprus",
     "slug": "cyprus",
-    "count": 18,
-    "regional": false
+    "count": 22,
+    "regional": false,
+    "confirmed": 4
   },
   {
     "name": "Czech Republic",
     "slug": "czech-republic",
-    "count": 25,
-    "regional": false
+    "count": 29,
+    "regional": false,
+    "confirmed": 4
   },
   {
     "name": "Democratic Republic of the Congo",
     "slug": "democratic-republic-of-the-congo",
     "count": 8,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Denmark",
     "slug": "denmark",
-    "count": 15,
-    "regional": false
+    "count": 17,
+    "regional": false,
+    "confirmed": 4
   },
   {
     "name": "Djibouti",
     "slug": "djibouti",
     "count": 10,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Dominica",
     "slug": "dominica",
     "count": 18,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Dominican Republic",
     "slug": "dominican-republic",
     "count": 11,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "East Timor",
     "slug": "east-timor",
     "count": 14,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Ecuador",
     "slug": "ecuador",
-    "count": 15,
-    "regional": false
+    "count": 18,
+    "regional": false,
+    "confirmed": 6
   },
   {
     "name": "Egypt",
     "slug": "egypt",
-    "count": 13,
-    "regional": false
+    "count": 14,
+    "regional": false,
+    "confirmed": 3
   },
   {
     "name": "El Salvador",
     "slug": "el-salvador",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Equatorial Guinea",
     "slug": "equatorial-guinea",
     "count": 6,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Eritrea",
     "slug": "eritrea",
     "count": 4,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Estonia",
     "slug": "estonia",
-    "count": 24,
-    "regional": false
+    "count": 26,
+    "regional": false,
+    "confirmed": 3
   },
   {
     "name": "Eswatini",
     "slug": "eswatini",
     "count": 20,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Ethiopia",
     "slug": "ethiopia",
     "count": 16,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Federated States of Micronesia",
     "slug": "federated-states-of-micronesia",
     "count": 7,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Fiji",
     "slug": "fiji",
     "count": 22,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Finland",
     "slug": "finland",
-    "count": 16,
-    "regional": false
+    "count": 18,
+    "regional": false,
+    "confirmed": 4
   },
   {
     "name": "France",
     "slug": "france",
-    "count": 15,
-    "regional": false
+    "count": 23,
+    "regional": false,
+    "confirmed": 13
   },
   {
     "name": "Gabon",
     "slug": "gabon",
     "count": 10,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Georgia",
     "slug": "georgia",
     "count": 14,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Germany",
     "slug": "germany",
-    "count": 22,
-    "regional": false
+    "count": 26,
+    "regional": false,
+    "confirmed": 4
   },
   {
     "name": "Ghana",
     "slug": "ghana",
     "count": 14,
-    "regional": false
+    "regional": false,
+    "confirmed": 2
   },
   {
     "name": "Greece",
     "slug": "greece",
-    "count": 17,
-    "regional": false
+    "count": 18,
+    "regional": false,
+    "confirmed": 2
   },
   {
     "name": "Grenada",
     "slug": "grenada",
     "count": 20,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Guatemala",
     "slug": "guatemala",
     "count": 13,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Guinea",
     "slug": "guinea",
     "count": 9,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Guinea-Bissau",
     "slug": "guinea-bissau",
     "count": 8,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Guyana",
     "slug": "guyana",
     "count": 15,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Haiti",
     "slug": "haiti",
     "count": 14,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Honduras",
     "slug": "honduras",
     "count": 10,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Hong Kong",
     "slug": "hong-kong",
     "count": 22,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Hungary",
     "slug": "hungary",
     "count": 20,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Iceland",
     "slug": "iceland",
-    "count": 15,
-    "regional": false
+    "count": 17,
+    "regional": false,
+    "confirmed": 2
   },
   {
     "name": "India",
     "slug": "india",
-    "count": 29,
-    "regional": false
+    "count": 33,
+    "regional": false,
+    "confirmed": 6
   },
   {
     "name": "Indonesia",
     "slug": "indonesia",
-    "count": 19,
-    "regional": false
+    "count": 27,
+    "regional": false,
+    "confirmed": 8
   },
   {
     "name": "Iran",
     "slug": "iran",
     "count": 15,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Iraq",
     "slug": "iraq",
     "count": 10,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Ireland",
     "slug": "ireland",
-    "count": 23,
-    "regional": false
+    "count": 25,
+    "regional": false,
+    "confirmed": 3
   },
   {
     "name": "Israel",
     "slug": "israel",
     "count": 14,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Italy",
     "slug": "italy",
-    "count": 20,
-    "regional": false
+    "count": 24,
+    "regional": false,
+    "confirmed": 4
   },
   {
     "name": "Ivory Coast",
     "slug": "ivory-coast",
     "count": 17,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Jamaica",
     "slug": "jamaica",
     "count": 16,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Japan",
     "slug": "japan",
-    "count": 27,
-    "regional": false
+    "count": 31,
+    "regional": false,
+    "confirmed": 4
   },
   {
     "name": "Jordan",
     "slug": "jordan",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Kazakhstan",
     "slug": "kazakhstan",
     "count": 18,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Kenya",
     "slug": "kenya",
-    "count": 20,
-    "regional": false
+    "count": 21,
+    "regional": false,
+    "confirmed": 2
   },
   {
     "name": "Kiribati",
     "slug": "kiribati",
     "count": 9,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Kosovo",
     "slug": "kosovo",
     "count": 16,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Kuwait",
     "slug": "kuwait",
     "count": 14,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Kyrgyzstan",
     "slug": "kyrgyzstan",
     "count": 20,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Laos",
     "slug": "laos",
     "count": 10,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Latvia",
     "slug": "latvia",
-    "count": 19,
-    "regional": false
+    "count": 22,
+    "regional": false,
+    "confirmed": 4
   },
   {
     "name": "Lebanon",
     "slug": "lebanon",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Lesotho",
     "slug": "lesotho",
     "count": 10,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Liberia",
     "slug": "liberia",
     "count": 9,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Libya",
     "slug": "libya",
     "count": 11,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Liechtenstein",
     "slug": "liechtenstein",
     "count": 18,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Lithuania",
     "slug": "lithuania",
-    "count": 20,
-    "regional": false
+    "count": 24,
+    "regional": false,
+    "confirmed": 6
   },
   {
     "name": "Luxembourg",
     "slug": "luxembourg",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Macau",
     "slug": "macau",
     "count": 17,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Madagascar",
     "slug": "madagascar",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Malawi",
     "slug": "malawi",
     "count": 9,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Malaysia",
     "slug": "malaysia",
     "count": 17,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Maldives",
     "slug": "maldives",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Mali",
     "slug": "mali",
     "count": 11,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Malta",
     "slug": "malta",
-    "count": 14,
-    "regional": false
+    "count": 18,
+    "regional": false,
+    "confirmed": 4
   },
   {
     "name": "Marshall Islands",
     "slug": "marshall-islands",
     "count": 20,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Mauritania",
     "slug": "mauritania",
     "count": 15,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Mauritius",
     "slug": "mauritius",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Mercosur",
     "slug": "mercosur",
     "count": 22,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Mexico",
     "slug": "mexico",
     "count": 18,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Moldova",
     "slug": "moldova",
     "count": 20,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Monaco",
     "slug": "monaco",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Mongolia",
     "slug": "mongolia",
     "count": 23,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Montenegro",
     "slug": "montenegro",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Morocco",
     "slug": "morocco",
     "count": 15,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Mozambique",
     "slug": "mozambique",
     "count": 13,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Myanmar (Burma)",
     "slug": "myanmar-burma",
     "count": 14,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "NATO",
     "slug": "nato",
     "count": 40,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Namibia",
     "slug": "namibia",
     "count": 17,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Nauru",
     "slug": "nauru",
     "count": 7,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Nepal",
     "slug": "nepal",
     "count": 14,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Netherlands",
     "slug": "netherlands",
-    "count": 19,
-    "regional": false
+    "count": 21,
+    "regional": false,
+    "confirmed": 5
   },
   {
     "name": "New Zealand",
     "slug": "new-zealand",
-    "count": 23,
-    "regional": false
+    "count": 26,
+    "regional": false,
+    "confirmed": 4
   },
   {
     "name": "Nicaragua",
     "slug": "nicaragua",
     "count": 17,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Niger",
     "slug": "niger",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Nigeria",
     "slug": "nigeria",
     "count": 14,
-    "regional": false
+    "regional": false,
+    "confirmed": 2
   },
   {
     "name": "Niue",
     "slug": "niue",
     "count": 14,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "North Korea",
     "slug": "north-korea",
     "count": 10,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "North Macedonia",
     "slug": "north-macedonia",
     "count": 16,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Northern Cyprus",
     "slug": "northern-cyprus",
     "count": 10,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Norway",
     "slug": "norway",
-    "count": 30,
-    "regional": false
+    "count": 32,
+    "regional": false,
+    "confirmed": 2
   },
   {
     "name": "Oman",
     "slug": "oman",
     "count": 15,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Pakistan",
     "slug": "pakistan",
     "count": 16,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Palau",
     "slug": "palau",
     "count": 9,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Palestine",
     "slug": "palestine",
     "count": 8,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Panama",
     "slug": "panama",
     "count": 16,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Papua New Guinea",
     "slug": "papua-new-guinea",
     "count": 11,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Paraguay",
     "slug": "paraguay",
-    "count": 15,
-    "regional": false
+    "count": 16,
+    "regional": false,
+    "confirmed": 2
   },
   {
     "name": "Peru",
     "slug": "peru",
-    "count": 17,
-    "regional": false
+    "count": 21,
+    "regional": false,
+    "confirmed": 4
   },
   {
     "name": "Philippines",
     "slug": "philippines",
     "count": 17,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Poland",
     "slug": "poland",
-    "count": 14,
-    "regional": false
+    "count": 16,
+    "regional": false,
+    "confirmed": 3
   },
   {
     "name": "Portugal",
     "slug": "portugal",
-    "count": 15,
-    "regional": false
+    "count": 19,
+    "regional": false,
+    "confirmed": 5
   },
   {
     "name": "Qatar",
     "slug": "qatar",
-    "count": 10,
-    "regional": false
+    "count": 12,
+    "regional": false,
+    "confirmed": 3
   },
   {
     "name": "Republic of the Congo",
     "slug": "republic-of-the-congo",
     "count": 14,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Romania",
     "slug": "romania",
     "count": 20,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Russia",
     "slug": "russia",
     "count": 21,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Rwanda",
     "slug": "rwanda",
     "count": 11,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Sahrawi Arab Democratic Republic",
     "slug": "sahrawi-arab-democratic-republic",
     "count": 7,
-    "regional": true
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Saint Kitts and Nevis",
     "slug": "saint-kitts-and-nevis",
     "count": 9,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Saint Lucia",
     "slug": "saint-lucia",
     "count": 13,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Saint Vincent and the Grenadines",
     "slug": "saint-vincent-and-the-grenadines",
     "count": 9,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Samoa",
     "slug": "samoa",
     "count": 16,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "San Marino",
     "slug": "san-marino",
     "count": 15,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Saudi Arabia",
     "slug": "saudi-arabia",
-    "count": 18,
-    "regional": true
+    "count": 19,
+    "regional": false,
+    "confirmed": 1
   },
   {
     "name": "Senegal",
     "slug": "senegal",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Serbia",
     "slug": "serbia",
     "count": 17,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Seychelles",
     "slug": "seychelles",
     "count": 13,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Sierra Leone",
     "slug": "sierra-leone",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Singapore",
     "slug": "singapore",
     "count": 30,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Slovakia",
     "slug": "slovakia",
     "count": 20,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Slovenia",
     "slug": "slovenia",
     "count": 17,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Solomon Islands",
     "slug": "solomon-islands",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Somalia",
     "slug": "somalia",
     "count": 9,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Somaliland",
     "slug": "somaliland",
     "count": 8,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "South Africa",
     "slug": "south-africa",
-    "count": 16,
-    "regional": false
+    "count": 18,
+    "regional": false,
+    "confirmed": 3
   },
   {
     "name": "South Korea",
     "slug": "south-korea",
-    "count": 23,
-    "regional": false
+    "count": 25,
+    "regional": false,
+    "confirmed": 8
   },
   {
     "name": "South Ossetia",
     "slug": "south-ossetia",
     "count": 9,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "South Sudan",
     "slug": "south-sudan",
     "count": 10,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Spain",
     "slug": "spain",
-    "count": 15,
-    "regional": false
+    "count": 18,
+    "regional": false,
+    "confirmed": 8
   },
   {
     "name": "Sri Lanka",
     "slug": "sri-lanka",
     "count": 15,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Sudan",
     "slug": "sudan",
     "count": 8,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Suriname",
     "slug": "suriname",
     "count": 8,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Sweden",
     "slug": "sweden",
-    "count": 22,
-    "regional": false
+    "count": 32,
+    "regional": false,
+    "confirmed": 10
   },
   {
     "name": "Switzerland",
     "slug": "switzerland",
     "count": 23,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Syria",
     "slug": "syria",
-    "count": 10,
-    "regional": false
+    "count": 13,
+    "regional": false,
+    "confirmed": 3
   },
   {
     "name": "São Tomé and Príncipe",
     "slug": "são-tomé-and-príncipe",
     "count": 9,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Taiwan",
     "slug": "taiwan",
     "count": 30,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Tajikistan",
     "slug": "tajikistan",
     "count": 15,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Tanzania",
     "slug": "tanzania",
     "count": 15,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Thailand",
     "slug": "thailand",
-    "count": 15,
-    "regional": false
+    "count": 16,
+    "regional": false,
+    "confirmed": 2
   },
   {
     "name": "The Gambia",
     "slug": "the-gambia",
     "count": 17,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Togo",
     "slug": "togo",
     "count": 15,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Tonga",
     "slug": "tonga",
     "count": 10,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Transnistria",
     "slug": "transnistria",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Trinidad and Tobago",
     "slug": "trinidad-and-tobago",
     "count": 15,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Tunisia",
     "slug": "tunisia",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Turkey",
     "slug": "turkey",
     "count": 17,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Turkmenistan",
     "slug": "turkmenistan",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Tuvalu",
     "slug": "tuvalu",
     "count": 9,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Uganda",
     "slug": "uganda",
     "count": 16,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Ukraine",
     "slug": "ukraine",
     "count": 20,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "United Arab Emirates",
     "slug": "united-arab-emirates",
-    "count": 11,
-    "regional": true
+    "count": 13,
+    "regional": false,
+    "confirmed": 6
   },
   {
     "name": "United Kingdom",
     "slug": "united-kingdom",
-    "count": 11,
-    "regional": false
+    "count": 15,
+    "regional": false,
+    "confirmed": 4
   },
   {
     "name": "United Kingdom and Crown dependencies etc.",
     "slug": "united-kingdom-and-crown-dependencies-etc",
     "count": 33,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "United States",
     "slug": "united-states",
-    "count": 30,
-    "regional": false
+    "count": 34,
+    "regional": false,
+    "confirmed": 5
   },
   {
     "name": "Uruguay",
     "slug": "uruguay",
-    "count": 16,
-    "regional": false
+    "count": 19,
+    "regional": false,
+    "confirmed": 3
   },
   {
     "name": "Uzbekistan",
     "slug": "uzbekistan",
     "count": 20,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Vanuatu",
     "slug": "vanuatu",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Vatican City",
     "slug": "vatican-city",
     "count": 12,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Venezuela",
     "slug": "venezuela",
     "count": 11,
-    "regional": false
+    "regional": false,
+    "confirmed": 2
   },
   {
     "name": "Vietnam",
     "slug": "vietnam",
     "count": 23,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Yemen",
     "slug": "yemen",
     "count": 10,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Zambia",
     "slug": "zambia",
     "count": 20,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "Zimbabwe",
     "slug": "zimbabwe",
     "count": 15,
-    "regional": false
+    "regional": false,
+    "confirmed": 0
   },
   {
     "name": "African Union",
     "slug": "african-union",
     "count": 16,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Arab League",
     "slug": "arab-league",
     "count": 39,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Asia Cooperation Dialogue (ACD)",
     "slug": "asia-cooperation-dialogue-acd",
     "count": 38,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Asia-Pacific Economic Cooperation (APEC)",
     "slug": "asia-pacific-economic-cooperation-apec",
     "count": 44,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Association of Caribbean States (ACS)",
     "slug": "association-of-caribbean-states-acs",
     "count": 30,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Association of Southeast Asian Nations (ASEAN)",
     "slug": "association-of-southeast-asian-nations-asean",
     "count": 33,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "BRICS",
     "slug": "brics",
     "count": 31,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Benelux Union",
     "slug": "benelux-union",
     "count": 25,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "British-Irish Council (BIC)",
     "slug": "british-irish-council-bic",
     "count": 33,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Caribbean Community (CARICOM, CC)",
     "slug": "caribbean-community-caricom-cc",
     "count": 41,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Central American Integration System",
     "slug": "central-american-integration-system",
     "count": 26,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Central European Free Trade Agreement (CEFTA)",
     "slug": "central-european-free-trade-agreement-cefta",
     "count": 9,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Collective Security Treaty Organisation (CSTO, ODKB)",
     "slug": "collective-security-treaty-organisation-csto-odkb",
     "count": 10,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Commonwealth of Independent States (CIS)",
     "slug": "commonwealth-of-independent-states-cis",
     "count": 34,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Commonwealth of Nations",
     "slug": "commonwealth-of-nations",
     "count": 51,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Community of Latin American and Caribbean States (CELAC)",
     "slug": "community-of-latin-american-and-caribbean-states-celac",
     "count": 28,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Council of Europe",
     "slug": "council-of-europe",
     "count": 29,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Council of the Baltic Sea States",
     "slug": "council-of-the-baltic-sea-states",
     "count": 37,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Economic Cooperation Organisation (ECO)",
     "slug": "economic-cooperation-organisation-eco",
     "count": 23,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Eurasian Economic Union (EAEU, EEU)",
     "slug": "eurasian-economic-union-eaeu-eeu",
     "count": 28,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "European Economic Area (EEA)",
     "slug": "european-economic-area-eea",
     "count": 29,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "European Free Trade Association (EFTA)",
     "slug": "european-free-trade-association-efta",
     "count": 26,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "European Union (EU)",
     "slug": "european-union-eu",
     "count": 18,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "GUAM Organization for Democracy and Economic Development",
     "slug": "guam-organization-for-democracy-and-economic-development",
     "count": 22,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Inter-American Treaty of Reciprocal Assistance (IATRA)",
     "slug": "inter-american-treaty-of-reciprocal-assistance-iatra",
     "count": 9,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Latin American Integration Association (LAIA, ALADI)",
     "slug": "latin-american-integration-association-laia-aladi",
     "count": 9,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Nordic Council",
     "slug": "nordic-council",
     "count": 35,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "North American Free Trade Agreement (NAFTA)",
     "slug": "north-american-free-trade-agreement-nafta",
     "count": 16,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "OSCE",
     "slug": "osce",
     "count": 28,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Organisation of American States (OAS, OEA)",
     "slug": "organisation-of-american-states-oas-oea",
     "count": 23,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Organisation of Eastern Caribbean States (OECS, OECO)",
     "slug": "organisation-of-eastern-caribbean-states-oecs-oeco",
     "count": 31,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Pacific Alliance",
     "slug": "pacific-alliance",
     "count": 27,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Pacific Islands Forum",
     "slug": "pacific-islands-forum",
     "count": 38,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Regional Comprehensive Economic Partnership (RCEP)",
     "slug": "regional-comprehensive-economic-partnership-rcep",
     "count": 35,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Shanghai Cooperation Organisation (SCO)",
     "slug": "shanghai-cooperation-organisation-sco",
     "count": 38,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "South Asian Association for Regional Cooperation (SAARC)",
     "slug": "south-asian-association-for-regional-cooperation-saarc",
     "count": 17,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "South Atlantic Peace and Cooperation Zone (ZPCAS, ZOPACAS)",
     "slug": "south-atlantic-peace-and-cooperation-zone-zpcas-zopacas",
     "count": 33,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "South-East European Cooperation Process (SEECP)",
     "slug": "south-east-european-cooperation-process-seecp",
     "count": 53,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Union of South American Nations (USAN)",
     "slug": "union-of-south-american-nations-usan",
     "count": 20,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "United Nations",
     "slug": "united-nations",
     "count": 24,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   },
   {
     "name": "Visagrád Group (Visagrád Four, V4)",
     "slug": "visagrád-group-visagrád-four-v4",
     "count": 28,
-    "regional": true
+    "regional": true,
+    "confirmed": 0
   }
 ]

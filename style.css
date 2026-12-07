@@ -315,6 +315,9 @@ ul { list-style: none; }
 .pl-tag.status-active   { border-color: #B8D8B0; color: #3A7A33; background: #F0F8EE; }
 .pl-tag.status-inactive { border-color: #E5C8C8; color: #8B3A3A; background: #FBF0F0; }
 .pl-tag.status-inaccurate { border-color: #E5DCC8; color: #7A6033; background: #FBF7EE; }
+.pl-tag.tag-flag { border-color: #E8D9A8; color: #7A5A00; background: #FFF9E6; }
+#cm-hide-flagged-wrap { cursor: pointer; user-select: none; }
+#cm-hide-flagged-wrap input { vertical-align: -1px; margin: 0 4px 0 0; }
 
 /* ── POLICY TEXT PANE ───────────────────────────────────────────────────── */
 #policy-header { margin-bottom: 28px; }
@@ -542,3 +545,34 @@ mark { background: #FFF3AA; color: inherit; border-radius: 2px; padding: 0 1px; 
   .pane { position: static; opacity: 1; pointer-events: auto; }
   .pane:not(.active) { display: none; }
 }
+
+/* ── RA-confirmed vs automated entries ─────────────────────────────────── */
+.pl-tag.tag-confirmed { border-color: #9FCB98; color: #2E6B28; background: #EAF5E7; font-weight: 600; }
+.pl-tag.tag-code { border-color: #D3CCE6; color: #4E3F7A; background: #F5F2FB; }
+#policy-list li.unconfirmed, .sr-item.unconfirmed { opacity: .5; }
+#policy-list li.unconfirmed:hover, .sr-item.unconfirmed:hover { opacity: .85; }
+.cc-confirmed { color: #2E6B28; font-weight: 600; }
+#ra-coding { margin: 0 0 28px; padding: 16px 18px; border: 1px solid #CFE3CB; border-radius: 8px; background: #F7FBF6; }
+#ra-coding h3 { margin: 0 0 10px; font-size: 1rem; font-weight: 600; }
+.ra-table td { padding: 3px 12px 3px 0; vertical-align: top; font-size: .85rem; }
+.ra-table .pl-tag { display: inline-block; margin: 0 4px 4px 0; }
+
+/* ── Methodology page ───────────────────────────────────────────────────── */
+.sidebar-link {
+  display: block; width: calc(100% - 32px); margin: 0 16px 10px; padding: 7px 10px;
+  font: inherit; font-size: .85rem; text-align: left; color: var(--text-2);
+  background: transparent; border: 1px solid var(--border); border-radius: 6px; cursor: pointer;
+}
+.sidebar-link:hover { color: var(--text); border-color: var(--text-3); }
+#methods-text { max-width: 760px; font-size: .95rem; line-height: 1.75; color: var(--text); }
+#methods-text h1 { font-size: 1.8rem; font-weight: 500; margin-bottom: .8em; }
+#methods-text h2 { font-size: 1.2rem; font-weight: 600; margin: 1.8em 0 .5em; }
+#methods-text h3 { font-size: 1rem; font-weight: 600; margin: 1.4em 0 .4em; }
+#methods-text p { margin-bottom: .9em; }
+#methods-text ul, #methods-text ol { margin: .4em 0 1em 1.4em; }
+#methods-text ul { list-style: disc; }
+#methods-text ol { list-style: decimal; }
+#methods-text li { margin-bottom: .35em; }
+#methods-text pre { background: #FBFAF7; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; overflow-x: auto; font-size: .8rem; line-height: 1.5; margin-bottom: 1em; }
+#methods-text blockquote { border-left: 3px solid var(--border); padding-left: 14px; color: var(--text-2); margin: 0 0 1em; }
+#methods-text code { font-size: .85em; }

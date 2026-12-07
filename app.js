@@ -7,6 +7,7 @@
 /* ── State ──────────────────────────────────────────────────────────────── */
 const state = {
   index:          [],       // [{name, slug, count, regional}]
+  hideFlagged:    false,
   countryCache:   {},       // slug → {country, policies:[…]}
   searchData:     null,     // [{id, country, slug, policy, translated, language, snippet}]
   searchLoaded:   false,
@@ -30,6 +31,24 @@ function showPane(id) {
   document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
 }
+
+/* ── Methodology page ─────────────────────────────────────────────────── */
+async function showMethods(e) {
+  if (e) e.preventDefault();
+  const el = $('methods-text');
+  if (!el.dataset.loaded) {
+    try {
+      const r = await fetch('methodology.md');
+      el.innerHTML = marked.parse(await r.text());
+      el.dataset.loaded = '1';
+    } catch { el.textContent = 'Could not load the methodology page.'; }
+  }
+  document.querySelectorAll('#country-list li, #regional-list li').forEach(li => li.classList.remove('active'));
+  state.currentCountry = null;
+  showPane('pane-methods');
+}
+$('btn-methods').addEventListener('click', showMethods);
+$('welcome-methods-link').addEventListener('click', showMethods);
 
 /* ── Brand title → home ─────────────────────────────────────────────────── */
 const brandTitle = $('brand-title');
@@ -88,7 +107,7 @@ function renderSidebar(filter = '') {
   function makeItem(c) {
     const li = document.createElement('li');
     li.dataset.slug = c.slug;
-    li.innerHTML = `<span>${c.name}</span><span class="country-count">${c.count}</span>`;
+    li.innerHTML = `<span>${c.name}</span><span class="country-count">${c.confirmed ? `<span class="cc-confirmed" title="Confirmed by RAs">${c.confirmed}✓</span> ` : ''}${c.count}</span>`;
     if (c.slug === state.currentCountry) li.classList.add('active');
     li.addEventListener('click', () => loadCountry(c.slug));
     return li;
@@ -110,6 +129,7 @@ function renderWelcome() {
   $('wc-policies').textContent  = total.toLocaleString();
   $('wm-countries').textContent = nCountries;
   $('wm-policies').textContent  = total.toLocaleString();
+  $('wm-confirmed').textContent = state.index.reduce((n, c) => n + (c.confirmed || 0), 0).toLocaleString();
 
   if (state.searchLoaded) {
     const langs = new Set(state.searchData.map(r => r.language).filter(Boolean));
@@ -145,18 +165,30 @@ async function loadCountry(slug) {
 
   const ul = $('policy-list');
   ul.innerHTML = '';
+  const hideBox = $('cm-hide-flagged');
+  hideBox.checked = state.hideFlagged;
+  hideBox.onchange = () => { state.hideFlagged = hideBox.checked; loadCountry(slug); };
+  const nFlagged = data.policies.filter(p => (p.review_flags || []).length).length;
+  if (nFlagged) $('cm-count').textContent += ` · ${nFlagged} flagged`;
   data.policies.forEach(p => {
+    const flags = p.review_flags || [];
+    if (state.hideFlagged && flags.length) return;
     const li = document.createElement('li');
+    if (!p.confirmed) li.classList.add('unconfirmed');
     const translated = (p.translated && p.translated !== p.policy) ? p.translated : '';
     li.innerHTML = `
       <div class="pl-name">${escHtml(p.policy)}</div>
       ${translated ? `<div class="pl-translated">${escHtml(translated)}</div>` : ''}
       <div class="pl-meta">
-        <span class="pl-tag">${escHtml(p.language || '—')}</span>
-        ${statusTag(p.url_status)}
+        ${p.confirmed ? '<span class="pl-tag tag-confirmed">✓ Confirmed (RA)</span>' : '<span class="pl-tag">Automated search</span>'}
+        ${p.language ? `<span class="pl-tag">${escHtml(p.language)}</span>` : ''}
+        ${p.url_status ? statusTag(p.url_status) : ''}
         ${p.domain ? `<span class="pl-tag">${escHtml(p.domain)}</span>` : ''}
         ${p.source_type === 'pdf'  ? '<span class="pl-tag tag-pdf">PDF</span>'  : ''}
         ${p.source_type === 'docx' ? '<span class="pl-tag tag-pdf">DOCX</span>' : ''}
+        ${p.year ? `<span class="pl-tag">${p.year}</span>` : ''}
+        ${(p.ra?.content || []).map(t => `<span class="pl-tag tag-code">${escHtml(t)}</span>`).join('')}
+        ${flags.map(f => `<span class="pl-tag tag-flag">⚑ ${escHtml(f.replace(/_/g, ' '))}</span>`).join('')}
       </div>`;
     li.addEventListener('click', () => showPolicy(data.country, p));
     ul.appendChild(li);
@@ -175,7 +207,8 @@ async function showPolicy(countryName, p) {
   $('pm-language').textContent         = p.language  || '—';
   $('pm-translated').textContent       = (p.translated && p.translated !== p.policy) ? p.translated : '—';
   $('pm-domain').textContent           = p.domain    || '—';
-  $('pm-status').innerHTML             = statusTag(p.url_status);
+  $('pm-status').innerHTML             = p.confirmed ? '<span class="pl-tag tag-confirmed">✓ Confirmed (RA)</span> ' + (p.url_status ? statusTag(p.url_status) : '') : statusTag(p.url_status);
+  renderRaCoding(p);
 
   const urlEl = $('pm-url');
   urlEl.href        = p.url || '#';
@@ -271,6 +304,33 @@ async function showPolicy(countryName, p) {
   }
 }
 
+function renderRaCoding(p) {
+  const el = $('ra-coding');
+  const ra = p.ra;
+  if (!ra) { el.hidden = true; el.innerHTML = ''; return; }
+  const row = (k, v) => v ? `<tr><td class="mt-key">${k}</td><td>${v}</td></tr>` : '';
+  const tags = list => (list || []).map(t => `<span class="pl-tag tag-code">${escHtml(t)}</span>`).join(' ');
+  const fines = ra.fines === 'Yes' ? 'Yes' + (ra.fines_amount ? ` (${escHtml(ra.fines_amount)})` : '') : escHtml(ra.fines || '');
+  el.innerHTML = `
+    <h3>RA coding</h3>
+    <table class="ra-table"><tbody>
+      ${row('Year adopted', escHtml(ra.year || ''))}
+      ${row('Adoption date', escHtml(ra.adopt_date || ''))}
+      ${row('Entry into force', escHtml(ra.entry_into_force || ''))}
+      ${row('Policy number', escHtml(ra.policy_no || ''))}
+      ${row('Amends', ra.amend === 'Yes' ? escHtml(ra.name_amend_policy || 'Yes') : '')}
+      ${row('Repealed', ra.repealed === 'Yes' ? escHtml(ra.date_repeal || 'Yes') : '')}
+      ${row('English version', ra.url_en && ra.url_en.startsWith('http') ? `<a href="${escHtml(ra.url_en)}" target="_blank" rel="noopener">${escHtml(ra.url_en)}</a>` : '')}
+      ${row('Legal instrument', tags(ra.instrument))}
+      ${row('Content addressed', tags(ra.content))}
+      ${row('Enforcement', tags(ra.enforcement))}
+      ${row('Fines', fines)}
+      ${row('Entity targeted', tags(ra.entity))}
+      ${row('Technology targeted', tags(ra.technology))}
+    </tbody></table>`;
+  el.hidden = false;
+}
+
 function noTextNotice(url) {
   const urlNote = url
     ? ` View it at <a href="${escHtml(url)}" target="_blank" rel="noopener">${escHtml(url)}</a>.`
@@ -346,9 +406,9 @@ async function runSearch(query) {
       items.forEach(r => {
         const translated = (r.translated && r.translated !== r.policy) ? r.translated : '';
         const div = document.createElement('div');
-        div.className = 'sr-item';
+        div.className = 'sr-item' + (r.confirmed ? '' : ' unconfirmed');
         div.innerHTML = `
-          <div class="sr-name">${highlight(escHtml(r.policy), query)}</div>
+          <div class="sr-name">${r.confirmed ? '<span class="pl-tag tag-confirmed">✓</span> ' : ''}${highlight(escHtml(r.policy), query)}</div>
           ${translated ? `<div class="sr-translated">${highlight(escHtml(translated), query)}</div>` : ''}
           ${r.snippet ? `<div class="sr-snippet">${highlight(escHtml(r.snippet.replace(/\s+/g,' ')), query)}</div>` : ''}`;
 
