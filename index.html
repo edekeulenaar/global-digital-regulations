@@ -34,6 +34,8 @@
       </div>
     </div>
 
+    <button id="btn-methods" class="sidebar-link">Queries &amp; methodology</button>
+
     <div id="country-list-wrap">
       <div class="list-section-label">Countries</div>
       <ul id="country-list"></ul>
@@ -45,6 +47,11 @@
 
   <!-- ── MAIN ────────────────────────────────────────────────────── -->
   <main id="main">
+
+    <!-- Methodology -->
+    <div id="pane-methods" class="pane">
+      <div id="methods-text"></div>
+    </div>
 
     <!-- Welcome -->
     <div id="pane-welcome" class="pane active">
@@ -63,7 +70,8 @@
         </p>
         <p class="welcome-desc">
           Select a country from the sidebar, or use the search bar to find
-          a specific policy.
+          a specific policy. See <a href="#" id="welcome-methods-link">Queries &amp; methodology</a>
+          for how the data were collected.
         </p>
         <div id="welcome-meta">
           <div class="wm-item"><span class="wm-n" id="wm-countries">—</span><span class="wm-l">countries &amp; orgs</span></div>

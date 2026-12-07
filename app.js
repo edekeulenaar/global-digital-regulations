@@ -32,6 +32,24 @@ function showPane(id) {
   document.getElementById(id).classList.add('active');
 }
 
+/* ── Methodology page ─────────────────────────────────────────────────── */
+async function showMethods(e) {
+  if (e) e.preventDefault();
+  const el = $('methods-text');
+  if (!el.dataset.loaded) {
+    try {
+      const r = await fetch('methodology.md');
+      el.innerHTML = marked.parse(await r.text());
+      el.dataset.loaded = '1';
+    } catch { el.textContent = 'Could not load the methodology page.'; }
+  }
+  document.querySelectorAll('#country-list li, #regional-list li').forEach(li => li.classList.remove('active'));
+  state.currentCountry = null;
+  showPane('pane-methods');
+}
+$('btn-methods').addEventListener('click', showMethods);
+$('welcome-methods-link').addEventListener('click', showMethods);
+
 /* ── Brand title → home ─────────────────────────────────────────────────── */
 const brandTitle = $('brand-title');
 brandTitle.addEventListener('click', goHome);

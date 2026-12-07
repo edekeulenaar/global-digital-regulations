@@ -556,3 +556,23 @@ mark { background: #FFF3AA; color: inherit; border-radius: 2px; padding: 0 1px; 
 #ra-coding h3 { margin: 0 0 10px; font-size: 1rem; font-weight: 600; }
 .ra-table td { padding: 3px 12px 3px 0; vertical-align: top; font-size: .85rem; }
 .ra-table .pl-tag { display: inline-block; margin: 0 4px 4px 0; }
+
+/* ── Methodology page ───────────────────────────────────────────────────── */
+.sidebar-link {
+  display: block; width: calc(100% - 32px); margin: 0 16px 10px; padding: 7px 10px;
+  font: inherit; font-size: .85rem; text-align: left; color: var(--text-2);
+  background: transparent; border: 1px solid var(--border); border-radius: 6px; cursor: pointer;
+}
+.sidebar-link:hover { color: var(--text); border-color: var(--text-3); }
+#methods-text { max-width: 760px; font-size: .95rem; line-height: 1.75; color: var(--text); }
+#methods-text h1 { font-size: 1.8rem; font-weight: 500; margin-bottom: .8em; }
+#methods-text h2 { font-size: 1.2rem; font-weight: 600; margin: 1.8em 0 .5em; }
+#methods-text h3 { font-size: 1rem; font-weight: 600; margin: 1.4em 0 .4em; }
+#methods-text p { margin-bottom: .9em; }
+#methods-text ul, #methods-text ol { margin: .4em 0 1em 1.4em; }
+#methods-text ul { list-style: disc; }
+#methods-text ol { list-style: decimal; }
+#methods-text li { margin-bottom: .35em; }
+#methods-text pre { background: #FBFAF7; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; overflow-x: auto; font-size: .8rem; line-height: 1.5; margin-bottom: 1em; }
+#methods-text blockquote { border-left: 3px solid var(--border); padding-left: 14px; color: var(--text-2); margin: 0 0 1em; }
+#methods-text code { font-size: .85em; }
