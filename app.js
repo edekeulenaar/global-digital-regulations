@@ -8,6 +8,7 @@
 const state = {
   index:          [],       // [{name, slug, count, regional}]
   hideFlagged:    false,
+  confirmedOnly:  false,
   countryCache:   {},       // slug → {country, policies:[…]}
   searchData:     null,     // [{id, country, slug, policy, translated, language, snippet}]
   searchLoaded:   false,
@@ -33,22 +34,35 @@ function showPane(id) {
 }
 
 /* ── Methodology page ─────────────────────────────────────────────────── */
-async function showMethods(e) {
-  if (e) e.preventDefault();
+async function showMethods(e, anchor = '', page = 'methodology') {
+  if (e && e.preventDefault) e.preventDefault();
   const el = $('methods-text');
-  if (!el.dataset.loaded) {
+  if (el.dataset.loaded !== page) {
     try {
-      const r = await fetch('methodology.md');
+      const r = await fetch(page + '.md');
       el.innerHTML = marked.parse(await r.text());
-      el.dataset.loaded = '1';
-    } catch { el.textContent = 'Could not load the methodology page.'; }
+      el.querySelectorAll('h1, h2, h3').forEach(h => { h.id = slugify(h.textContent); });
+      el.dataset.loaded = page;
+    } catch { el.textContent = 'Could not load this page.'; }
   }
-  document.querySelectorAll('#country-list li, #regional-list li').forEach(li => li.classList.remove('active'));
+  document.querySelectorAll('#country-list li, #regional-list li, #about-list li, #proposal-list li').forEach(li =>
+    li.classList.toggle('active', li.dataset.page === page && (li.dataset.anchor || '') === anchor));
   state.currentCountry = null;
   showPane('pane-methods');
+  const target = anchor ? document.getElementById(anchor) : null;
+  $('pane-methods').scrollTop = target ? target.offsetTop - 24 : 0;
 }
-$('btn-methods').addEventListener('click', showMethods);
-$('welcome-methods-link').addEventListener('click', showMethods);
+document.querySelectorAll('#about-list li, #proposal-list li').forEach(li =>
+  li.addEventListener('click', () => showMethods(null, li.dataset.anchor || '', li.dataset.page)));
+$('welcome-methods-link').addEventListener('click', e => showMethods(e));
+
+/* ── Confirmed-only filter ──────────────────────────────────────────────── */
+$('confirmed-only').addEventListener('change', e => {
+  state.confirmedOnly = e.target.checked;
+  renderSidebar();
+  if (state.currentCountry) loadCountry(state.currentCountry);
+  if (typeof runSearch === 'function' && $('search-input').value.trim()) runSearch($('search-input').value);
+});
 
 /* ── Brand title → home ─────────────────────────────────────────────────── */
 const brandTitle = $('brand-title');
@@ -89,6 +103,11 @@ function highlight(text, query) {
 }
 
 /* ── Status tag HTML ─────────────────────────────────────────────────────── */
+function sourceTag(cls) {
+  const lab = { registry: 'Official registry', official: 'Official source', blacklist: 'Non-official source', unlisted: 'Unverified source' }[cls];
+  return lab ? `<span class="pl-tag src-${cls}" title="Source class (see CLEANING.md)">${lab}</span>` : '';
+}
+
 function statusTag(status) {
   const cls = {
     ACTIVE:     'status-active',
@@ -101,13 +120,16 @@ function statusTag(status) {
 /* ── Build sidebar country list ──────────────────────────────────────────── */
 function renderSidebar(filter = '') {
   const q = filter.toLowerCase();
-  const countries  = state.index.filter(c => !c.regional && (!q || c.name.toLowerCase().includes(q)));
-  const regionals  = state.index.filter(c =>  c.regional && (!q || c.name.toLowerCase().includes(q)));
+  const keep = c => (!q || c.name.toLowerCase().includes(q)) && (!state.confirmedOnly || c.confirmed);
+  const countries  = state.index.filter(c => !c.regional && keep(c));
+  const regionals  = state.index.filter(c =>  c.regional && keep(c));
 
   function makeItem(c) {
     const li = document.createElement('li');
     li.dataset.slug = c.slug;
-    li.innerHTML = `<span>${c.name}</span><span class="country-count">${c.confirmed ? `<span class="cc-confirmed" title="Confirmed by RAs">${c.confirmed}✓</span> ` : ''}${c.count}</span>`;
+    li.innerHTML = state.confirmedOnly
+      ? `<span>${c.name}</span><span class="country-count"><span class="cc-confirmed">${c.confirmed}✓</span></span>`
+      : `<span>${c.name}</span><span class="country-count">${c.confirmed ? `<span class="cc-confirmed" title="Confirmed by RAs">${c.confirmed}✓</span> ` : ''}${c.count}</span>`;
     if (c.slug === state.currentCountry) li.classList.add('active');
     li.addEventListener('click', () => loadCountry(c.slug));
     return li;
@@ -173,6 +195,7 @@ async function loadCountry(slug) {
   data.policies.forEach(p => {
     const flags = p.review_flags || [];
     if (state.hideFlagged && flags.length) return;
+    if (state.confirmedOnly && !p.confirmed) return;
     const li = document.createElement('li');
     if (!p.confirmed) li.classList.add('unconfirmed');
     const translated = (p.translated && p.translated !== p.policy) ? p.translated : '';
@@ -183,6 +206,7 @@ async function loadCountry(slug) {
         ${p.confirmed ? '<span class="pl-tag tag-confirmed">✓ Confirmed (RA)</span>' : '<span class="pl-tag">Automated search</span>'}
         ${p.language ? `<span class="pl-tag">${escHtml(p.language)}</span>` : ''}
         ${p.url_status ? statusTag(p.url_status) : ''}
+        ${sourceTag(p.source_class)}
         ${p.domain ? `<span class="pl-tag">${escHtml(p.domain)}</span>` : ''}
         ${p.source_type === 'pdf'  ? '<span class="pl-tag tag-pdf">PDF</span>'  : ''}
         ${p.source_type === 'docx' ? '<span class="pl-tag tag-pdf">DOCX</span>' : ''}
@@ -368,6 +392,7 @@ async function runSearch(query) {
 
   const matches = state.searchData.filter(r => {
     if (!all && !state.scopeSlugs.has(r.slug)) return false;
+    if (state.confirmedOnly && !r.confirmed) return false;
     return (
       r.policy.toLowerCase().includes(q)    ||
       (r.translated || '').toLowerCase().includes(q) ||

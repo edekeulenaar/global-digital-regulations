@@ -83,4 +83,11 @@ The dataset has been merged with country-level data from the Varieties of Democr
 
 ## Entries on this website
 
-Entries marked **✓ Confirmed (RA)** were found and coded by the RAs. Greyed-out entries come from the automated search and have not yet been confirmed. Entries may also carry review flags (for example, duplicate or inactive URLs), which are explained in the repository's `CLEANING.md`.
+The website combines two sets of entries.
+
+- Entries marked **✓ Confirmed (RA)** were found and coded by the RAs.
+- Greyed-out entries come from an automated collection made in April and May 2026. In that collection, Gemini with search grounding was asked for each country's policies (prompt above), and each answer was returned as a policy name and a URL. Each URL was then checked: unreachable pages were marked inactive, and pages whose title did not match the policy name were marked inaccurate. The linked document was downloaded and converted to text. These entries have not been confirmed.
+
+Each entry's source website is classed as an **official registry** (listed in the registry list), an **official source** (a government, parliament, official-gazette or regulator website), a **non-official source** (aggregators, commercial databases, encyclopedias, NGOs, law firms, news and academic sites), or an **unverified source** (not yet classified). The lists are in `data/registries/`. Entries may also carry review flags, such as duplicate or inactive URLs, which are explained in the repository's `CLEANING.md`. The "Confirmed regulations only" option in the sidebar hides all unconfirmed entries.
+
+A proposed new query design is described on a separate page, "Proposed query design, December 2026".

@@ -1,0 +1,502 @@
+country,source,url,domain
+Afghanistan,nlex_non_eu,https://moj.gov.af/en,moj.gov.af
+Afghanistan,ra_registry_sheet,https://moj.gov.af/en,moj.gov.af
+Albania,nlex_non_eu,http://www.parlament.al/,parlament.al
+Albania,ra_dataset,https://ama.gov.al/,ama.gov.al
+Albania,ra_registry_sheet,www.parlament.al,parlament.al
+Algeria,nlex_non_eu,http://www.joradp.dz/,joradp.dz
+Algeria,ra_registry_sheet,www.joradp.dz,joradp.dz
+Angola,nlex_non_eu,http://www.governo.gov.ao/,governo.gov.ao
+Angola,ra_registry_sheet,https://governo.gov.ao/,governo.gov.ao
+Argentina,nlex_non_eu,http://www.boletinoficial.gov.ar/,boletinoficial.gov.ar
+Argentina,ra_dataset,https://www.argentina.gob.ar/,argentina.gob.ar
+Argentina,ra_registry_sheet,http://www.boletinoficial.gov.ar/,boletinoficial.gov.ar
+Argentina,ra_registry_sheet,https://www.argentina.gob.ar/,argentina.gob.ar
+Armenia,nlex_non_eu,http://www.parliament.am/?lang=eng,parliament.am
+Armenia,ra_registry_sheet,http://www.parliament.am/,parliament.am
+Aruba,ra_registry_sheet,https://www.gobierno.aw/en/national-ordinances-laws,gobierno.aw
+Australia,nlex_non_eu,https://www.legislation.gov.au/,legislation.gov.au
+Australia,ra_dataset,https://www.legislation.gov.au/,legislation.gov.au
+Australia,ra_registry_sheet,www.legislation.gov.au,legislation.gov.au
+Austria,nlex_eu,https://www.ris.bka.gv.at/,ris.bka.gv.at
+Austria,ra_registry_sheet,https://www.ris.bka.gv.at/defaultEn.aspx,ris.bka.gv.at
+Azerbaijan,nlex_non_eu,http://www.meclis.gov.az/,meclis.gov.az
+Azerbaijan,ra_registry_sheet,www.meclis.gov.az,meclis.gov.az
+Bahamas,ra_registry_sheet,https://laws.bahamas.gov.bs/cms/,laws.bahamas.gov.bs
+Bahrain,ra_dataset,https://legalaffairs.gov.bh/,legalaffairs.gov.bh
+Bahrain,ra_registry_sheet,https://www.lloc.gov.bh/en,lloc.gov.bh
+Bangladesh,ra_dataset,http://bdlaws.minlaw.gov.bd/,bdlaws.minlaw.gov.bd
+Bangladesh,ra_registry_sheet,http://bdlaws.minlaw.gov.bd/,bdlaws.minlaw.gov.bd
+Bangladesh,ra_registry_sheet,https://www.parliament.gov.bd/parliament-business/acts-of-parliament,parliament.gov.bd
+Barbados,ra_registry_sheet,https://gisbarbados.gov.bb/the-official-gazette/,gisbarbados.gov.bb
+Barbados,ra_registry_sheet,https://www.barbadosparliament.com/site,barbadosparliament.com
+Belarus,nlex_non_eu,http://www.law.by/,law.by
+Belarus,ra_registry_sheet,www.law.by,law.by
+Belgium,nlex_eu,http://justice.belgium.be/fr/service_public_federal_justice/organisation/moniteur_belge/,justice.belgium.be
+Belgium,ra_dataset,https://eur-lex.europa.eu/,eur-lex.europa.eu
+Belgium,ra_dataset,https://www.ejustice.just.fgov.be/,ejustice.just.fgov.be
+Belgium,ra_registry_sheet,https://www.ejustice.just.fgov.be/cgi/welcome.pl?language=fr,ejustice.just.fgov.be
+Belgium,ra_registry_sheet,https://www.ejustice.just.fgov.be/cgi_loi/welcome.pl?language=fr,ejustice.just.fgov.be
+Belize,ra_registry_sheet,https://www.agm.gov.bz/laws/,agm.gov.bz
+Belize,ra_registry_sheet,https://www.nationalassembly.gov.bz/,nationalassembly.gov.bz
+Benin,ra_registry_sheet,https://assemblee-nationale.bj/,assemblee-nationale.bj
+Benin,ra_registry_sheet,https://documentation-anbenin.org/s/textes-de-lois/item-set,documentation-anbenin.org
+Bhutan,ra_registry_sheet,https://www.asianlii.org/resources/2119.html,asianlii.org
+Bolivia,nlex_non_eu,http://www.abi.bo/,abi.bo
+Bolivia,ra_registry_sheet,www.abi.bo,abi.bo
+Bosnia and Herzegovina,nlex_non_eu,http://www.regprev.dei.gov.ba/index.php?jezik=angl,regprev.dei.gov.ba
+Bosnia and Herzegovina,ra_registry_sheet,http://www.regprev.dei.gov.ba/index.php?jezik=angl,regprev.dei.gov.ba
+Botswana,ra_registry_sheet,https://www.parliament.gov.bw/index.php,parliament.gov.bw
+Brazil,nlex_non_eu,https://www.gov.br/planalto/pt-br,gov.br
+Brazil,ra_dataset,https://www.planalto.gov.br/,planalto.gov.br
+Brazil,ra_registry_sheet,https://www.camara.leg.br/,camara.leg.br
+Brazil,ra_registry_sheet,https://www.gov.br/planalto/pt-br,gov.br
+Brazil,ra_registry_sheet,https://www4.planalto.gov.br/legislacao,www4.planalto.gov.br
+Brunei Darussalam,ra_registry_sheet,https://www.agc.gov.bn/AGC%20Site%20Pages/Laws%20of%20Brunei.aspx,agc.gov.bn
+Bulgaria,nlex_eu,http://dv.parliament.bg/DVWeb/index.faces,dv.parliament.bg
+Bulgaria,ra_dataset,https://eur-lex.europa.eu/,eur-lex.europa.eu
+Bulgaria,ra_registry_sheet,https://dv.parliament.bg/DVWeb/index.faces,dv.parliament.bg
+Burkina Faso,ra_registry_sheet,http://lexprafaso.justice.gov.bf/,lexprafaso.justice.gov.bf
+Burkina Faso,ra_registry_sheet,http://www.justice.gov.bf/index.php/2018/06/17/textes-et-lois/,justice.gov.bf
+Burundi,ra_registry_sheet,https://assemblee.bi/,assemblee.bi
+Cambodia,ra_registry_sheet,http://www.skpcambodia.com/laws-and-regulations-of-kingdom-of-cambodia.html,skpcambodia.com
+Cambodia,ra_registry_sheet,https://cdc.gov.kh/laws-and-regulations/,cdc.gov.kh
+Cambodia,ra_registry_sheet,https://en.nac.org.kh/Default.aspx,en.nac.org.kh
+Cambodia,ra_registry_sheet,https://www.moj.gov.kh/kh/law-regular,moj.gov.kh
+Cameroon,ra_registry_sheet,https://www.assnat.cm/index.php/fr/,assnat.cm
+Canada,nlex_non_eu,https://laws.justice.gc.ca/,laws.justice.gc.ca
+Canada,ra_dataset,https://laws-lois.justice.gc.ca/,laws-lois.justice.gc.ca
+Canada,ra_registry_sheet,https://laws.justice.gc.ca/eng/index.html,laws.justice.gc.ca
+Cape Verde,nlex_non_eu,https://www.parlamento.cv/,parlamento.cv
+Cape Verde,ra_dataset,https://www.arc.cv/,arc.cv
+Cape Verde,ra_dataset,https://www.nosi.cv/,nosi.cv
+Cape Verde,ra_registry_sheet,www.parlamento.cv,parlamento.cv
+Channel Islands,ra_registry_sheet,Jersey and Guernsey,jersey and guernsey
+Chile,nlex_non_eu,https://www.diariooficial.interior.gob.cl/,diariooficial.interior.gob.cl
+Chile,ra_registry_sheet,https://www.diariooficial.interior.gob.cl/,diariooficial.interior.gob.cl
+China,nlex_non_eu,http://www.npc.gov.cn/,npc.gov.cn
+China,ra_dataset,http://www.xinhuanet.com/,xinhuanet.com
+China,ra_dataset,https://flk.npc.gov.cn/,flk.npc.gov.cn
+China,ra_dataset,https://policy.mofcom.gov.cn/,policy.mofcom.gov.cn
+China,ra_dataset,https://www.cac.gov.cn/,cac.gov.cn
+China,ra_dataset,https://www.gov.cn/,gov.cn
+China,ra_dataset,https://www.nppa.gov.cn/,nppa.gov.cn
+China,ra_dataset,https://www.nrta.gov.cn/,nrta.gov.cn
+China,ra_registry_sheet,www.npc.gov.cn,npc.gov.cn
+Colombia,nlex_non_eu,http://svrpubindc.imprenta.gov.co/diario/,svrpubindc.imprenta.gov.co
+Colombia,ra_dataset,https://www.funcionpublica.gov.co/,funcionpublica.gov.co
+Colombia,ra_registry_sheet,http://svrpubindc.imprenta.gov.co/diario/,svrpubindc.imprenta.gov.co
+Colombia,ra_registry_sheet,https://www.suin-juriscol.gov.co/suinjuriscol.html,suin-juriscol.gov.co
+Colombia,ra_registry_sheet,https://www1.funcionpublica.gov.co/web/eva/gestor-normativo,www1.funcionpublica.gov.co
+Comoros,ra_registry_sheet,https://justice.gouv.km/en/legislation-and-official-texts/,justice.gouv.km
+Costa Rica,nlex_non_eu,https://www.imprentanacional.go.cr/gaceta/,imprentanacional.go.cr
+Costa Rica,ra_dataset,https://pgrweb.go.cr/,pgrweb.go.cr
+Costa Rica,ra_registry_sheet,https://www.imprentanacional.go.cr/gaceta/,imprentanacional.go.cr
+Croatia,nlex_eu,http://www.digured.hr/,digured.hr
+Croatia,ra_registry_sheet,https://sredisnjikatalogrh.gov.hr/sredisnji-katalog/pravni-propisi,sredisnjikatalogrh.gov.hr
+Cuba,nlex_non_eu,https://www.gacetaoficial.gob.cu/,gacetaoficial.gob.cu
+Cuba,ra_registry_sheet,https://www.gacetaoficial.gob.cu/,gacetaoficial.gob.cu
+Cyprus,nlex_eu,http://www.cylaw.org/,cylaw.org
+Cyprus,ra_dataset,https://eur-lex.europa.eu/,eur-lex.europa.eu
+Cyprus,ra_dataset,https://www.cylaw.org/,cylaw.org
+Cyprus,ra_registry_sheet,https://www.cylaw.org/,cylaw.org
+Czech Republic,nlex_eu,https://www.e-sbirka.cz/,e-sbirka.cz
+Czech Republic,ra_dataset,https://e-sbirka.gov.cz/,e-sbirka.gov.cz
+Czech Republic,ra_dataset,https://eur-lex.europa.eu/,eur-lex.europa.eu
+Czech Republic,ra_registry_sheet,https://e-sbirka.gov.cz/,e-sbirka.gov.cz
+Côte d'Ivoire,ra_registry_sheet,https://www.sgg.gouv.ci/,sgg.gouv.ci
+Democratic Republic of the Congo,ra_registry_sheet,https://www.leganet.cd/legislation.htm,leganet.cd
+Denmark,nlex_eu,http://www.retsinformation.dk,retsinformation.dk
+Denmark,ra_dataset,https://eur-lex.europa.eu/,eur-lex.europa.eu
+Denmark,ra_dataset,https://www.retsinformation.dk/,retsinformation.dk
+Denmark,ra_registry_sheet,https://www.lovtidende.dk/,lovtidende.dk
+Denmark,ra_registry_sheet,https://www.retsinformation.dk/,retsinformation.dk
+Djibouti,nlex_non_eu,https://www.journalofficiel.dj/,journalofficiel.dj
+Djibouti,ra_registry_sheet,https://www.journalofficiel.dj/,journalofficiel.dj
+Dominican Republic,nlex_non_eu,http://www.camaradediputados.gov.do/masterlex/default.asp,camaradediputados.gov.do
+Dominican Republic,ra_registry_sheet,www.camaradediputados.gov.do/masterlex/default.asp,camaradediputados.gov.do
+Ecuador,nlex_non_eu,https://www.asambleanacional.gob.ec/es,asambleanacional.gob.ec
+Ecuador,ra_dataset,https://www.wipo.int/,wipo.int
+Ecuador,ra_registry_sheet,https://www.asambleanacional.gob.ec/es,asambleanacional.gob.ec
+Ecuador,ra_registry_sheet,https://www.registroficial.gob.ec/,registroficial.gob.ec
+Egypt,nlex_non_eu,http://www.parliament.gov.eg/,parliament.gov.eg
+Egypt,ra_dataset,https://fra.gov.eg/,fra.gov.eg
+Egypt,ra_dataset,https://scm.gov.eg/,scm.gov.eg
+Egypt,ra_registry_sheet,www.parliament.gov.eg,parliament.gov.eg
+El Salvador,nlex_non_eu,http://www.gobernacion.gob.sv/,gobernacion.gob.sv
+El Salvador,ra_registry_sheet,www.gobernacion.gob.sv,gobernacion.gob.sv
+Equatorial Guinea,ra_registry_sheet,https://www.guineaecuatorialpress.com/,guineaecuatorialpress.com
+Estonia,nlex_eu,https://www.riigiteataja.ee/,riigiteataja.ee
+Estonia,ra_dataset,https://eur-lex.europa.eu/,eur-lex.europa.eu
+Estonia,ra_dataset,https://www.riigiteataja.ee/,riigiteataja.ee
+Estonia,ra_registry_sheet,https://www.riigiteataja.ee/index.html,riigiteataja.ee
+Estonia,ra_registry_sheet,https://www.rik.ee/et,rik.ee
+Eswatini,ra_registry_sheet,https://eswatinilii.org/legislation/,eswatinilii.org
+Eswatini,ra_registry_sheet,https://parliament.gov.sz/,parliament.gov.sz
+Ethiopia,ra_registry_sheet,http://www.hopr.gov.et/,hopr.gov.et
+Ethiopia,ra_registry_sheet,https://www.ethiopia.gov.et/about-the-government/legislature/,ethiopia.gov.et
+Ethiopia,ra_registry_sheet,https://www.fsc.gov.et/Digital-Law-Library/Federal-Laws,fsc.gov.et
+Finland,nlex_eu,http://www.finlex.fi/,finlex.fi
+Finland,ra_dataset,https://eur-lex.europa.eu/,eur-lex.europa.eu
+Finland,ra_dataset,https://www.finlex.fi/,finlex.fi
+Finland,ra_registry_sheet,https://www.finlex.fi/fi,finlex.fi
+France,nlex_eu,http://www.legifrance.gouv.fr/,legifrance.gouv.fr
+France,ra_dataset,https://eur-lex.europa.eu/,eur-lex.europa.eu
+France,ra_dataset,https://www.legifrance.gouv.fr/,legifrance.gouv.fr
+France,ra_registry_sheet,https://www.legifrance.gouv.fr/,legifrance.gouv.fr
+French Guiana,ra_registry_sheet,French laws apply,french laws apply
+Gambia,ra_registry_sheet,https://assembly.gm/documents/type/acts,assembly.gm
+Georgia,nlex_non_eu,http://www.parliament.ge/,parliament.ge
+Georgia,ra_registry_sheet,www.parliament.ge,parliament.ge
+Germany,nlex_eu,https://www.gesetze-im-internet.de/,gesetze-im-internet.de
+Germany,ra_dataset,http://www.bgbl.de/,bgbl.de
+Germany,ra_dataset,https://www.bmjv.de/,bmjv.de
+Germany,ra_dataset,https://www.recht.bund.de/,recht.bund.de
+Germany,ra_registry_sheet,https://www.bmjv.de/,bmjv.de
+Germany,ra_registry_sheet,https://www.gesetze-im-internet.de/,gesetze-im-internet.de
+Germany,ra_registry_sheet,https://www.recht.bund.de/de/home/home_node.html,recht.bund.de
+Ghana,ra_dataset,https://ghalii.org/,ghalii.org
+Ghana,ra_registry_sheet,https://ghalii.org/,ghalii.org
+Greece,nlex_eu_to_check,https://www.et.gr/,et.gr
+Greece,ra_dataset,https://eur-lex.europa.eu/,eur-lex.europa.eu
+Greece,ra_dataset,https://search.et.gr/,search.et.gr
+Greece,ra_registry_sheet,https://et.gr/,et.gr
+Grenada,ra_registry_sheet,https://laws.gov.gd/,laws.gov.gd
+Guadeloupe,ra_registry_sheet,French laws apply,french laws apply
+Guatemala,nlex_non_eu,http://www.congreso.gob.gt/,congreso.gob.gt
+Guatemala,ra_registry_sheet,www.congreso.gob.gt,congreso.gob.gt
+Guide to Law Online,nlex_non_eu,https://www.loc.gov/research-centers/law-library-of-congress/researcher-resources/guide-to-law-online/,loc.gov
+Guinea,ra_registry_sheet,https://cnt.gov.gn/textes-et-lois-adoptes/,cnt.gov.gn
+Guinea-Bissau,ra_registry_sheet,https://www.parlamento.gw/leis,parlamento.gw
+Guyana,ra_registry_sheet,https://mola.gov.gy/laws-of-guyana,mola.gov.gy
+Guyana,ra_registry_sheet,https://officialgazette.gov.gy/,officialgazette.gov.gy
+Honduras,nlex_non_eu,http://congresonacional.hn/,congresonacional.hn
+Honduras,ra_registry_sheet,http://congresonacional.hn/,congresonacional.hn
+Hong Kong,ra_registry_sheet,https://www.elegislation.gov.hk/,elegislation.gov.hk
+Hungary,nlex_eu,http://njt.hu/,njt.hu
+Hungary,ra_registry_sheet,https://njt.hu/,njt.hu
+Iceland,nlex_non_eu,http://www.domsmalaraduneyti.is/,domsmalaraduneyti.is
+Iceland,ra_dataset,https://www.althingi.is/,althingi.is
+Iceland,ra_registry_sheet,http://www.domsmalaraduneyti.is/,domsmalaraduneyti.is
+Iceland,ra_registry_sheet,http://www.reglugerd.is/,reglugerd.is
+Iceland,ra_registry_sheet,https://island.is/stjornartidindi,island.is
+Iceland,ra_registry_sheet,https://logbirtingablad.is/,logbirtingablad.is
+Iceland,ra_registry_sheet,https://www.stjornarradid.is/raduneyti/domsmalaraduneytid/,stjornarradid.is
+India,nlex_non_eu,https://indiacode.nic.in/,indiacode.nic.in
+India,ra_dataset,https://egazette.gov.in/,egazette.gov.in
+India,ra_dataset,https://mib.gov.in/,mib.gov.in
+India,ra_dataset,https://upload.indiacode.nic.in/,upload.indiacode.nic.in
+India,ra_dataset,https://www.meity.gov.in/,meity.gov.in
+India,ra_registry_sheet,indiacode.nic.in/,indiacode.nic.in
+Indonesia,nlex_non_eu,http://www.dpr.go.id/,dpr.go.id
+Indonesia,ra_dataset,https://jdih.komdigi.go.id/,jdih.komdigi.go.id
+Indonesia,ra_dataset,https://peraturan.bpk.go.id/,peraturan.bpk.go.id
+Indonesia,ra_dataset,https://peraturan.go.id/,peraturan.go.id
+Indonesia,ra_registry_sheet,www.dpr.go.id,dpr.go.id
+Iran,ra_registry_sheet,https://dotic.ir/,dotic.ir
+Iran,ra_registry_sheet,https://en.parliran.ir/,en.parliran.ir
+Iraq,ra_registry_sheet,https://cabinet.iq/en,cabinet.iq
+Iraq,ra_registry_sheet,https://moen.gov.iq/en/legislation,moen.gov.iq
+Ireland,nlex_eu,http://www.irishstatutebook.ie/,irishstatutebook.ie
+Ireland,ra_dataset,https://eur-lex.europa.eu/,eur-lex.europa.eu
+Ireland,ra_dataset,https://www.irishstatutebook.ie/,irishstatutebook.ie
+Ireland,ra_dataset,https://www.oireachtas.ie/,oireachtas.ie
+Ireland,ra_registry_sheet,https://www.gov.ie/en/,gov.ie
+Israel,nlex_non_eu,http://www.knesset.gov.il/,knesset.gov.il
+Israel,ra_registry_sheet,www.knesset.gov.il,knesset.gov.il
+Italy,nlex_eu,http://www.normattiva.it/,normattiva.it
+Italy,ra_dataset,https://eur-lex.europa.eu/,eur-lex.europa.eu
+Italy,ra_dataset,https://www.gazzettaufficiale.it/,gazzettaufficiale.it
+Italy,ra_dataset,https://www.normattiva.it/,normattiva.it
+Italy,ra_registry_sheet,https://www.esteri.it/en/ministero/normativaonline/,esteri.it
+Jamaica,ra_registry_sheet,https://lipj.gov.jm/homepage,lipj.gov.jm
+Japan,nlex_non_eu,http://www.moj.go.jp/,moj.go.jp
+Japan,ra_dataset,https://laws.e-gov.go.jp/,laws.e-gov.go.jp
+Japan,ra_registry_sheet,www.moj.go.jp,moj.go.jp
+Jordan,nlex_non_eu,https://jordan.gov.jo/wps/portal/%5c?lang=ar#/,jordan.gov.jo
+Jordan,ra_registry_sheet,www.jordan.gov.jo,jordan.gov.jo
+Kazakhstan,ra_registry_sheet,https://www.gov.kz/?lang=en,gov.kz
+Kenya,nlex_non_eu,http://www.kenyalawreports.or.ke/,kenyalawreports.or.ke
+Kenya,ra_registry_sheet,http://www.kenyalawreports.or.ke,kenyalawreports.or.ke
+Kosovo,ra_registry_sheet,https://gzk.rks-gov.net/default.aspx?index=1,gzk.rks-gov.net
+Kosovo*,nlex_non_eu,https://gzk.rks-gov.net/default.aspx?index=1,gzk.rks-gov.net
+Kuwait,ra_registry_sheet,https://e.gov.kw/sites/kgoenglish/Pages/Business/InfoSubPages/LawsAndRegulations.aspx,e.gov.kw
+Kuwait,ra_registry_sheet,https://e.gov.kw/sites/kgoenglish/Pages/HomePage.aspx,e.gov.kw
+Kyrgyzstan,ra_registry_sheet,https://aarhus.kg/en/database-of-normative-legal-acts-of-the-kyrgyz-republic,aarhus.kg
+Kyrgyzstan,ra_registry_sheet,https://www.kyrgyzstan.org/,kyrgyzstan.org
+Laos,ra_registry_sheet,https://na.gov.la/?lang=en,na.gov.la
+Laos,ra_registry_sheet,https://na.gov.la/legislation/?lang=en,na.gov.la
+Latvia,nlex_eu,http://www.vestnesis.lv/,vestnesis.lv
+Latvia,nlex_eu,https://likumi.lv/,likumi.lv
+Latvia,ra_dataset,https://eur-lex.europa.eu/,eur-lex.europa.eu
+Latvia,ra_dataset,https://likumi.lv/,likumi.lv
+Latvia,ra_registry_sheet,https://likumi.lv/,likumi.lv
+Latvia,ra_registry_sheet,https://www.vestnesis.lv/,vestnesis.lv
+Lebanon,nlex_non_eu,http://www.lp.gov.lb/,lp.gov.lb
+Lebanon,ra_registry_sheet,http://www.lp.gov.lb/,lp.gov.lb
+Lebanon,ra_registry_sheet,https://guides.loc.gov/law-lebanon/legislative,guides.loc.gov
+Lesotho,ra_registry_sheet,http://nationalassembly.parliament.ls/,nationalassembly.parliament.ls
+Lesotho,ra_registry_sheet,https://www.gov.ls/,gov.ls
+Liberia,ra_registry_sheet,https://liblaw.org/law-library-2/,liblaw.org
+Liberia,ra_registry_sheet,https://www.emansion.gov.lr/,emansion.gov.lr
+Libya,ra_registry_sheet,https://security-legislation.ly/,security-legislation.ly
+Libya,ra_registry_sheet,https://security-legislation.ly/text-type-categories/law/page/48/,security-legislation.ly
+Libya,ra_registry_sheet,https://www.gia.gov.ly/en/gia-en/,gia.gov.ly
+Lithuania,nlex_eu,https://e-seimas.lrs.lt/portal/documentSearch/lt,e-seimas.lrs.lt
+Lithuania,nlex_eu,https://e-tar.lt/portal/en/index,e-tar.lt
+Lithuania,ra_dataset,https://eur-lex.europa.eu/,eur-lex.europa.eu
+Lithuania,ra_dataset,https://www.e-tar.lt/,e-tar.lt
+Lithuania,ra_registry_sheet,https://www.e-tar.lt/portal/index.html,e-tar.lt
+Lithuania,ra_registry_sheet,https://www.lrs.lt/sip/portal.show?p_k=2&p_kade_id=10,lrs.lt
+Luxembourg,nlex_eu,http://www.legilux.public.lu/,legilux.public.lu
+Luxembourg,ra_registry_sheet,https://legilux.public.lu/,legilux.public.lu
+Luxembourg,ra_registry_sheet,https://www.chd.lu/en,chd.lu
+Macau,ra_registry_sheet,https://www.bo.dsaj.gov.mo/pt/bo/,bo.dsaj.gov.mo
+Madagascar,ra_registry_sheet,https://cnlegis.gov.mg/,cnlegis.gov.mg
+Madagascar,ra_registry_sheet,https://www.presidence.gov.mg/,presidence.gov.mg
+Malawi,ra_registry_sheet,https://malawilii.org/gazettes/,malawilii.org
+Malawi,ra_registry_sheet,https://www.malawi.gov.mw/,malawi.gov.mw
+Malaysia,ra_registry_sheet,https://lom.agc.gov.my/,lom.agc.gov.my
+Malaysia,ra_registry_sheet,https://www.malaysia.gov.my/en,malaysia.gov.my
+Maldives,ra_registry_sheet,https://mvlaw.gov.mv/dv,mvlaw.gov.mv
+Mali,ra_registry_sheet,https://primature.ml/,primature.ml
+Mali,ra_registry_sheet,https://sgg-mali.ml/fr/accueil.html,sgg-mali.ml
+Malta,nlex_eu,http://www.justiceservices.gov.mt/LOM.aspx?pageid=27&mode=chrono,justiceservices.gov.mt
+Malta,ra_dataset,https://eur-lex.europa.eu/,eur-lex.europa.eu
+Malta,ra_dataset,https://legislation.mt/,legislation.mt
+Malta,ra_registry_sheet,https://www.gov.mt/en/Government/DOI/Government%20Gazette/legislation/Pages/Laws-and-Regulations.aspx,gov.mt
+Malta,ra_registry_sheet,https://www.gov.mt/en/pages/home.aspx,gov.mt
+Martinique,ra_registry_sheet,https://anrpts.gov.mr/visa/requestvisa,anrpts.gov.mr
+Mauritania,ra_registry_sheet,https://anrpts.gov.mr/regulatory-texts,anrpts.gov.mr
+Mauritania,ra_registry_sheet,https://primature.gov.mr/fr,primature.gov.mr
+Mauritania,ra_registry_sheet,https://www.assembleenationale.mr/,assembleenationale.mr
+Mauritius,ra_registry_sheet,https://govmu.org/,govmu.org
+Mauritius,ra_registry_sheet,https://govmu.org/EN/infoservices/govadministration/Pages/actsandlegislations.aspx,govmu.org
+Mexico,nlex_non_eu,http://www.ordenjuridico.gob.mx/,ordenjuridico.gob.mx
+Mexico,ra_registry_sheet,http://www.ordenjuridico.gob.mx/,ordenjuridico.gob.mx
+Mexico,ra_registry_sheet,https://mexicanlaws.com/completelist3.htm,mexicanlaws.com
+Mexico,ra_registry_sheet,https://www.asamblea.gob.ni/,asamblea.gob.ni
+Mexico,ra_registry_sheet,https://www.diputados.gob.mx/LeyesBiblio/index.htm,diputados.gob.mx
+Moldova,nlex_non_eu,http://www.parlament.md/,parlament.md
+Mongolia,ra_registry_sheet,https://legalinfo.mn/en/law/27,legalinfo.mn
+Mongolia,ra_registry_sheet,https://mongolia.gov.mn/,mongolia.gov.mn
+Mongolia,ra_registry_sheet,https://www.parliament.mn/laws,parliament.mn
+Montenegro,nlex_non_eu,http://www.skupstina.me/,skupstina.me
+Montenegro,ra_registry_sheet,https://legislationline.org/Montenegro,legislationline.org
+Montenegro,ra_registry_sheet,https://www.gov.me/en/document-library?sort=published_at&dt=1&page=1,gov.me
+Montenegro,ra_registry_sheet,https://www.skupstina.me,skupstina.me
+Morocco,nlex_non_eu,http://www.justice.gov.ma/,justice.gov.ma
+Morocco,ra_registry_sheet,http://www.justice.gov.ma/,justice.gov.ma
+Morocco,ra_registry_sheet,https://www.maroc.ma/en,maroc.ma
+Mozambique,nlex_non_eu,http://www.portaldogoverno.gov.mz/,portaldogoverno.gov.mz
+Mozambique,ra_registry_sheet,https://portaldogoverno.gov.mz/,portaldogoverno.gov.mz
+Mozambique,ra_registry_sheet,https://www.sgg.gov.ma/Legislation.aspx,sgg.gov.ma
+Myanmar,ra_registry_sheet,https://myanmar.gov.mm/,myanmar.gov.mm
+Myanmar,ra_registry_sheet,https://www.myanmar-law-library.org/,myanmar-law-library.org
+Namibia,ra_registry_sheet,https://namiblii.org/legislation/,namiblii.org
+Namibia,ra_registry_sheet,https://www.gov.na/,gov.na
+Nepal,ra_registry_sheet,https://nepal.gov.np/,nepal.gov.np
+Nepal,ra_registry_sheet,https://www.lac.org.na/index.php/laws/statutes/,lac.org.na
+Netherlands,nlex_eu,http://www.overheid.nl/,overheid.nl
+Netherlands,ra_dataset,https://eur-lex.europa.eu/,eur-lex.europa.eu
+Netherlands,ra_dataset,https://zoek.officielebekendmakingen.nl/,zoek.officielebekendmakingen.nl
+Netherlands,ra_registry_sheet,https://www.government.nl/,government.nl
+Netherlands Antilles,ra_registry_sheet,https://english.rijksdienstcn.com/rijksdienst-caribisch-nederland,english.rijksdienstcn.com
+New Zealand,nlex_non_eu,http://www.legislation.govt.nz/,legislation.govt.nz
+New Zealand,ra_dataset,https://www.legislation.govt.nz/,legislation.govt.nz
+New Zealand,ra_registry_sheet,www.legislation.govt.nz,legislation.govt.nz
+Nicaragua,nlex_non_eu,https://www.asamblea.gob.ni/,asamblea.gob.ni
+Nicaragua,ra_registry_sheet,http://legislacion.asamblea.gob.ni/,legislacion.asamblea.gob.ni
+Nicaragua,ra_registry_sheet,https://www.asamblea.gob.ni/,asamblea.gob.ni
+Niger,nlex_non_eu,https://www.assemblee.ne/,assemblee.ne
+Niger,ra_registry_sheet,https://nigerstate.gov.ng/,nigerstate.gov.ng
+Niger,ra_registry_sheet,https://www.assemblee.ne/,assemblee.ne
+Nigeria,nlex_non_eu,https://nass.gov.ng,nass.gov.ng
+Nigeria,ra_dataset,https://cert.gov.ng/,cert.gov.ng
+Nigeria,ra_dataset,https://nitda.gov.ng/,nitda.gov.ng
+Nigeria,ra_registry_sheet,https://nass.gov.ng/documents/bills,nass.gov.ng
+Nigeria,ra_registry_sheet,https://ngfrepository.org.ng:8443/handle/123456789/624,ngfrepository.org.ng:8443
+Nigeria,ra_registry_sheet,nass.gov.n,nass.gov.n
+North Macedonia,nlex_non_eu,http://www.vlada.mk/,vlada.mk
+North Macedonia,ra_registry_sheet,http://www.vlada.mk/,vlada.mk
+North Macedonia,ra_registry_sheet,https://arhiv.mk/en/zakonski-akti/,arhiv.mk
+North Macedonia,ra_registry_sheet,https://legislationline.org/North-Macedonia,legislationline.org
+North Macedonia,ra_registry_sheet,https://slvesnik.com.mk/,slvesnik.com.mk
+North Macedonia,ra_registry_sheet,https://vlada.mk/en-gb/,vlada.mk
+Norway,nlex_non_eu,http://www.lovdata.no/,lovdata.no
+Norway,ra_dataset,https://lovdata.no/,lovdata.no
+Norway,ra_registry_sheet,http://www.lovdata.no/,lovdata.no
+Norway,ra_registry_sheet,https://www.regjeringen.no/en/id4/,regjeringen.no
+Oman,ra_registry_sheet,https://decree.om/,decree.om
+Oman,ra_registry_sheet,https://gov.om/en/home,gov.om
+Pakistan,ra_registry_sheet,https://oman.om/en/policies-strategies-and-guidlines,oman.om
+Pakistan,ra_registry_sheet,https://www.pakistan.gov.pk/,pakistan.gov.pk
+Palestine,ra_registry_sheet,https://pmo.pna.ps/en,pmo.pna.ps
+Palestine,ra_registry_sheet,https://www.regjeringen.no/en/find-document/acts-and-regulations/id438754/,regjeringen.no
+Panama,nlex_non_eu,http://www.asamblea.gob.pa/,asamblea.gob.pa
+Panama,ra_registry_sheet,http://www.asamblea.gob.pa/,asamblea.gob.pa
+Panama,ra_registry_sheet,https://www.gacetaoficial.gob.pa/,gacetaoficial.gob.pa
+Paraguay,nlex_non_eu,http://www.congreso.gov.py,congreso.gov.py
+Paraguay,ra_dataset,https://www.bacn.gov.py/,bacn.gov.py
+Paraguay,ra_registry_sheet,http://www.congreso.gov.py,congreso.gov.py
+Paraguay,ra_registry_sheet,https://www.bacn.gov.py/,bacn.gov.py
+Peru,nlex_non_eu,http://www.congreso.gob.pe/,congreso.gob.pe
+Peru,ra_dataset,https://busquedas.elperuano.pe/,busquedas.elperuano.pe
+Peru,ra_registry_sheet,https://busquedas.elperuano.pe/,busquedas.elperuano.pe
+Peru,ra_registry_sheet,https://www.congreso.gob.pe/,congreso.gob.pe
+Peru,ra_registry_sheet,https://www.leyes.congreso.gob.pe/,leyes.congreso.gob.pe
+Philippines,ra_registry_sheet,officialgazette.gov.ph,officialgazette.gov.ph
+Poland,nlex_eu,http://dziennikustaw.gov.pl/,dziennikustaw.gov.pl
+Poland,nlex_eu,http://isap.sejm.gov.pl/,isap.sejm.gov.pl
+Poland,ra_dataset,https://eur-lex.europa.eu/,eur-lex.europa.eu
+Poland,ra_dataset,https://isap.sejm.gov.pl/,isap.sejm.gov.pl
+Poland,ra_registry_sheet,https://isap.sejm.gov.pl/,isap.sejm.gov.pl
+Poland,ra_registry_sheet,https://oide.sejm.gov.pl/oide/en/index.php?option=com_content&view=article&id=14439&Itemid=361,oide.sejm.gov.pl
+Portugal,nlex_eu_to_check,https://diariodarepublica.pt/,diariodarepublica.pt
+Portugal,ra_dataset,https://diariodarepublica.pt/,diariodarepublica.pt
+Portugal,ra_dataset,https://eur-lex.europa.eu/,eur-lex.europa.eu
+Portugal,ra_registry_sheet,https://diariodarepublica.pt/dr/home,diariodarepublica.pt
+Puerto Rico,ra_registry_sheet,https://advance.lexis.com/container?config=0151JABiZDY4NzhiZS1hN2IxLTRlYzUtOTg3Yi1hNzIxN2RlMDM1ZDIKAFBvZENhdGFsb2eo3IN9q6nyuOdhcatJGdcs&crid=2dc79777-9c96-415e-baf4-a34216f1b206&prid=093e353c-547e-4d93-ba69-38c018147da7,advance.lexis.com
+Puerto Rico,ra_registry_sheet,https://bibliotecavirtual.estado.pr.gov/search-documents-en,bibliotecavirtual.estado.pr.gov
+Puerto Rico,ra_registry_sheet,https://www.estado.pr.gov/en/home,estado.pr.gov
+Qatar,ra_dataset,https://www.almeezan.qa/,almeezan.qa
+Qatar,ra_registry_sheet,https://www.almeezan.qa/default.aspx?language=en,almeezan.qa
+Qatar,ra_registry_sheet,https://www.gco.gov.qa/en/,gco.gov.qa
+Qatar,ra_registry_sheet,https://www.statedepartment.pr.gov/laws-of-puerto-rico,statedepartment.pr.gov
+Republic of Korea,ra_registry_sheet,https://www.almeezan.qa/default.aspx?language=en,almeezan.qa
+Republic of Korea,ra_registry_sheet,https://www.law.go.kr/,law.go.kr
+Republic of Moldova,ra_registry_sheet,http://www.parlament.md/,parlament.md
+Republic of Moldova,ra_registry_sheet,https://gov.md/en,gov.md
+Republic of Moldova,ra_registry_sheet,https://www.moleg.go.kr/english/,moleg.go.kr
+Republic of the Congo,ra_registry_sheet,https://gouvernement.cg/,gouvernement.cg
+Republic of the Congo,ra_registry_sheet,https://journalofficiel.cd/,journalofficiel.cd
+Republic of the Congo,ra_registry_sheet,https://www.africa-laws.org/Repcongo.php,africa-laws.org
+Romania,nlex_eu,http://legislatie.just.ro/,legislatie.just.ro
+Romania,ra_registry_sheet,https://gov.ro/en/institutions/legislation,gov.ro
+Romania,ra_registry_sheet,https://legislatie.just.ro/,legislatie.just.ro
+Romania,ra_registry_sheet,https://www.gov.ro/en,gov.ro
+Russian Federation,nlex_non_eu,http://www.kremlin.ru/,kremlin.ru
+Russian Federation,ra_registry_sheet,http://government.ru/en/,government.ru
+Russian Federation,ra_registry_sheet,www.kremlin.ru,kremlin.ru
+Rwanda,ra_registry_sheet,https://www.gov.rw/,gov.rw
+Rwanda,ra_registry_sheet,https://www.rlrc.gov.rw/mandate/laws-of-rwanda,rlrc.gov.rw
+Réunion,ra_registry_sheet,https://en.reunion.fr/,en.reunion.fr
+Saint Lucia,ra_registry_sheet,https://www.govt.lc/,govt.lc
+Saint Lucia,ra_registry_sheet,https://www.govt.lc/legislations,govt.lc
+Saint Vincent and the Grenadines,ra_registry_sheet,https://www.gov.vc/,gov.vc
+Saint Vincent and the Grenadines,ra_registry_sheet,https://www.lexadin.nl/wlg/legis/nofr/oeur/lxwestv.htm,lexadin.nl
+Saudi Arabia,ra_dataset,https://www.wipo.int/,wipo.int
+Saudi Arabia,ra_registry_sheet,https://my.gov.sa/en,my.gov.sa
+Saudi Arabia,ra_registry_sheet,https://www.gov.si/en/state-authorities/bodies-within-ministries/archives-of-the-republic-of-slovenia/legislation/,gov.si
+Senegal,nlex_non_eu,https://www.sec.gouv.sn/,sec.gouv.sn
+Senegal,ra_registry_sheet,https://senlii.org/en/legislation/,senlii.org
+Senegal,ra_registry_sheet,https://www.sec.gouv.sn/,sec.gouv.sn
+Serbia,nlex_non_eu,http://www.parlament.gov.rs/,parlament.gov.rs
+Serbia,ra_registry_sheet,https://pravno-informacioni-sistem.rs/,pravno-informacioni-sistem.rs
+Serbia,ra_registry_sheet,https://www.parlament.gov.rs,parlament.gov.rs
+Sierra Leone,ra_registry_sheet,https://gov.sr/,gov.sr
+Sierra Leone,ra_registry_sheet,https://sierralii.gov.sl/legislation/,sierralii.gov.sl
+Singapore,nlex_non_eu,https://www.agc.gov.sg/,agc.gov.sg
+Singapore,ra_registry_sheet,https://sso.agc.gov.sg/Browse/Act/Current,sso.agc.gov.sg
+Singapore,ra_registry_sheet,https://sso.agc.gov.sg/Browse/SL/Current,sso.agc.gov.sg
+Singapore,ra_registry_sheet,https://www.agc.gov.sg/,agc.gov.sg
+Slovakia,nlex_eu,https://www.slov-lex.sk/,slov-lex.sk
+Slovakia,ra_registry_sheet,https://legislationline.org/Slovakia,legislationline.org
+Slovakia,ra_registry_sheet,slovensko.sk,slovensko.sk
+Slovenia,nlex_eu_to_check,https://www.uradni-list.si/,uradni-list.si
+Slovenia,ra_registry_sheet,https://www.gov.si/en/,gov.si
+Slovenia,ra_registry_sheet,https://www.gov.si/en/policies/,gov.si
+Somalia,ra_registry_sheet,https://mogadishulawoffice.com/somalia-legislative-repository/,mogadishulawoffice.com
+Somalia,ra_registry_sheet,https://www.osagsomalia.com/en/resources/bulletins-contents/legislation/,osagsomalia.com
+Somalia,ra_registry_sheet,https://www.somalia.gov.so/government,somalia.gov.so
+South Africa,nlex_non_eu,https://www.gov.za/,gov.za
+South Africa,ra_dataset,https://www.gov.za/,gov.za
+South Africa,ra_dataset,https://www.justice.gov.za/,justice.gov.za
+South Africa,ra_registry_sheet,https://www.gov.za/document,gov.za
+South Korea,ra_dataset,https://elaw.klri.re.kr/,elaw.klri.re.kr
+Spain,nlex_eu,http://www.boe.es/,boe.es
+Spain,ra_dataset,https://eur-lex.europa.eu/,eur-lex.europa.eu
+Spain,ra_dataset,https://www.boe.es/,boe.es
+Spain,ra_registry_sheet,https://www.boe.es/index.php?lang=en,boe.es
+Spain,ra_registry_sheet,https://www.lamoncloa.gob.es/lang/en/paginas/index.aspx,lamoncloa.gob.es
+Sri Lanka,ra_registry_sheet,https://www.parliament.lk/en,parliament.lk
+Sri Lanka,ra_registry_sheet,https://www.parliament.lk/en/business-of-parliament/acts-bills,parliament.lk
+Sudan,ra_registry_sheet,https://redress.org/sudan-legal-resources/,redress.org
+Sudan,ra_registry_sheet,https://sudan.gov.sd/en/,sudan.gov.sd
+Suriname,ra_registry_sheet,https://gov.sr/,gov.sr
+Sweden,nlex_eu_to_check,https://svenskforfattningssamling.se/,svenskforfattningssamling.se
+Sweden,ra_dataset,https://eur-lex.europa.eu/,eur-lex.europa.eu
+Sweden,ra_dataset,https://rkrattsdb.gov.se/,rkrattsdb.gov.se
+Sweden,ra_dataset,https://svenskforfattningssamling.se/,svenskforfattningssamling.se
+Sweden,ra_registry_sheet,https://rkrattsbaser.gov.se/sfsr,rkrattsbaser.gov.se
+Sweden,ra_registry_sheet,https://www.riksdagen.se/sv/sok/?avd=dokument,riksdagen.se
+Switzerland,nlex_non_eu,http://www.admin.ch/,admin.ch
+Switzerland,ra_registry_sheet,http://www.admin.ch/,admin.ch
+Switzerland,ra_registry_sheet,https://www.fedlex.admin.ch/,fedlex.admin.ch
+Syria,ra_dataset,http://parliament.gov.sy/,parliament.gov.sy
+Syria,ra_registry_sheet,http://parliament.gov.sy/arabic/index.php?node=200&Service=-1&RID=-1&Vld=-1,parliament.gov.sy
+Syria,ra_registry_sheet,https://mofaex.gov.sy/en,mofaex.gov.sy
+São Tomé and Príncipe,ra_registry_sheet,https://stp.gov.st/,stp.gov.st
+Tajikistan,ra_registry_sheet,https://egov.tj/?lang=en,egov.tj
+Tajikistan,ra_registry_sheet,https://legislationline.org/Tajikistan,legislationline.org
+Tajikistan,ra_registry_sheet,https://www.piumof.tj/legal-acts,piumof.tj
+Tanzania,ra_registry_sheet,https://tanzlii.org/en/legislation/,tanzlii.org
+Tanzania,ra_registry_sheet,https://www.tanzania.go.tz/,tanzania.go.tz
+Thailand,ra_dataset,https://www.etda.or.th/,etda.or.th
+Thailand,ra_registry_sheet,https://ratchakitcha.soc.go.th/,ratchakitcha.soc.go.th
+Thailand,ra_registry_sheet,https://www.law.go.th/,law.go.th
+Timor-Leste,nlex_non_eu,http://www.timor-leste.gov.tl/,timor-leste.gov.tl
+Timor-Leste,ra_registry_sheet,https://mj.gov.tl/jornal/,mj.gov.tl
+Timor-Leste,ra_registry_sheet,https://timor-leste.gov.tl/?lang=en,timor-leste.gov.tl
+Togo,ra_registry_sheet,https://togo.gouv.tg/,togo.gouv.tg
+Togo,ra_registry_sheet,https://www.legitogo.gouv.tg/home,legitogo.gouv.tg
+Trinidad and Tobago,ra_registry_sheet,https://laws.gov.tt/,laws.gov.tt
+Trinidad and Tobago,ra_registry_sheet,https://opm.gov.tt/,opm.gov.tt
+Tunisia,nlex_non_eu,http://www.legislation.tn,legislation.tn
+Tunisia,ra_registry_sheet,http://www.legislation.tn,legislation.tn
+Tunisia,ra_registry_sheet,https://republicoftunisia.org/,republicoftunisia.org
+Tunisia,ra_registry_sheet,https://www.social.gov.tn/en/legislations,social.gov.tn
+Turkey,nlex_non_eu,https://www.resmigazete.gov.tr/,resmigazete.gov.tr
+Turkmenistan,ra_registry_sheet,https://turkmenistan.gov.tm/en,turkmenistan.gov.tm
+Turkmenistan,ra_registry_sheet,https://www.mincom.gov.tm/en/,mincom.gov.tm
+Türkiye,ra_registry_sheet,https://mevzuat.adalet.gov.tr/,mevzuat.adalet.gov.tr
+Türkiye,ra_registry_sheet,https://www.resmigazete.gov.tr/,resmigazete.gov.tr
+Uganda,ra_registry_sheet,https://statehouse.go.ug/,statehouse.go.ug
+Uganda,ra_registry_sheet,https://www.parliament.go.ug/,parliament.go.ug
+Ukraine,nlex_non_eu,https://zakon.rada.gov.ua/,zakon.rada.gov.ua
+Ukraine,ra_registry_sheet,https://www.president.gov.ua/en,president.gov.ua
+Ukraine,ra_registry_sheet,https://zakon.rada.gov.ua/laws/main/en/index,zakon.rada.gov.ua
+United Arab Emirates,ra_dataset,https://uaelegislation.gov.ae/,uaelegislation.gov.ae
+United Arab Emirates,ra_registry_sheet,https://u.ae/en,u.ae
+United Arab Emirates,ra_registry_sheet,https://uaelegislation.gov.ae/en,uaelegislation.gov.ae
+United Kingdom,nlex_non_eu,https://legislation.gov.uk,legislation.gov.uk
+United Kingdom,ra_dataset,https://www.gov.za/,gov.za
+United Kingdom,ra_dataset,https://www.legislation.gov.uk/,legislation.gov.uk
+United Kingdom,ra_registry_sheet,https://www.legislation.gov.uk/,legislation.gov.uk
+United States,nlex_non_eu,https://www.loc.gov/law/,loc.gov
+United States,ra_dataset,https://www.govinfo.gov/,govinfo.gov
+United States,ra_registry_sheet,https://www.govinfo.gov/,govinfo.gov
+United States,ra_registry_sheet,https://www.loc.gov/law/,loc.gov
+United States Virgin Islands,ra_registry_sheet,https://laws.gov.vg/,laws.gov.vg
+United States Virgin Islands,ra_registry_sheet,https://www.vi.gov/,vi.gov
+Uruguay,nlex_non_eu,https://www.parlamento.gub.uy/,parlamento.gub.uy
+Uruguay,ra_dataset,https://www.impo.com.uy/,impo.com.uy
+Uruguay,ra_registry_sheet,https://www.impo.com.uy/,impo.com.uy
+Uruguay,ra_registry_sheet,https://www.parlamento.gub.uy/,parlamento.gub.uy
+Uzbekistan,ra_registry_sheet,https://gov.uz/en,gov.uz
+Uzbekistan,ra_registry_sheet,https://lex.uz/en/,lex.uz
+Venezuela,nlex_non_eu,http://www.tsj.gov.ve/,tsj.gov.ve
+Venezuela,ra_dataset,https://www.asambleanacional.gob.ve/,asambleanacional.gob.ve
+Venezuela,ra_registry_sheet,http://www.tsj.gov.ve,tsj.gov.ve
+Venezuela,ra_registry_sheet,https://www.slov-lex.sk/ezbierky/vyhladavanie-pravnych-predpisov,slov-lex.sk
+Vietnam,ra_registry_sheet,https://thuvienphapluat.vn/en/,thuvienphapluat.vn
+Vietnam,ra_registry_sheet,https://vietnam.gov.vn/,vietnam.gov.vn
+Western Sahara,ra_registry_sheet,https://www.sahrawi-emb-au.com/,sahrawi-emb-au.com
+Western Sahara,ra_registry_sheet,https://www.spsrasd.info/en,spsrasd.info
+Yemen,ra_registry_sheet,http://yemenparliament.gov.ye/,yemenparliament.gov.ye
+Yemen,ra_registry_sheet,https://www.mofa-ye.org/Pages/en/,mofa-ye.org
+Zambia,ra_registry_sheet,https://www.parliament.gov.zm/acts-of-parliament,parliament.gov.zm
+Zambia,ra_registry_sheet,https://zambialii.org/legislation/,zambialii.org
+Zambia,ra_registry_sheet,https://zamportal.gov.zm/,zamportal.gov.zm
+Zimbabwe,ra_registry_sheet,https://zimlii.org/,zimlii.org
+Zimbabwe,ra_registry_sheet,https://zimlii.org/legislation/,zimlii.org
