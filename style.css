@@ -603,3 +603,6 @@ mark { background: #FFF3AA; color: inherit; border-radius: 2px; padding: 0 1px; 
 }
 #font-size-ctrl button:hover:not(:disabled) { color: var(--text); border-color: var(--text-3); }
 #font-size-ctrl button:disabled { opacity: .4; cursor: default; }
+#methods-text pre { white-space: pre-wrap; word-break: break-word; }
+#methods-text details { margin-top: 2em; border-top: 1px solid var(--border); padding-top: 1em; }
+#methods-text details summary { cursor: pointer; margin-bottom: .8em; }
